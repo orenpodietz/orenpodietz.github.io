@@ -5,11 +5,10 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   photos: CollectionEntry<'projects'>['data']['gallery'];
   label: string;
-  featured?: boolean;
 }
-const { photos, label, featured = false } = Astro.props;
+const { photos, label } = Astro.props;
 ---
-<photo-gallery class:list={['gallery', { 'gallery-feature': featured }]} role="region" aria-label={label}>
+<photo-gallery class="gallery" role="region" aria-label={label}>
   <div class="gallery-track" tabindex={photos.length > 1 ? 0 : undefined} aria-label={label}>
     {photos.map((photo, index) => <figure class="gallery-slide">
       <div class="gallery-frame">
@@ -23,6 +22,13 @@ const { photos, label, featured = false } = Astro.props;
     <span class="gallery-count" aria-live="polite" aria-atomic="true">1 / {photos.length}</span>
     <button type="button" data-next aria-label="Next photo">›</button>
   </div>}
+  {photos.length >= 4 && <div class="thumbnails" role="group" aria-label="Choose a photo" hidden>
+    {photos.map((photo, index) => (
+      <button type="button" aria-label={`Show photo ${index + 1}. ${photo.alt}`} aria-pressed={index === 0}>
+        <Image src={photo.src} alt="" width={160} height={112} fit="cover" format="webp" loading="lazy" />
+      </button>
+    ))}
+  </div>}
 </photo-gallery>
 <script>
   class PhotoGallery extends HTMLElement {
@@ -34,16 +40,25 @@ const { photos, label, featured = false } = Astro.props;
 
       controls.hidden = false;
       const count = this.querySelector<HTMLElement>('.gallery-count')!;
-      const active = () => Math.round(track.scrollLeft / track.clientWidth);
-      const move = (step: number) => {
-        const index = (active() + step + slides.length) % slides.length;
-        track.scrollTo({ left: index * track.clientWidth, behavior: 'instant' });
+      const thumbnails = this.querySelector<HTMLElement>('.thumbnails');
+      const buttons = this.querySelectorAll<HTMLButtonElement>('.thumbnails button');
+      const active = () => Math.round(track.scrollLeft / track.getBoundingClientRect().width);
+      const show = (index: number) => {
+        const slide = slides[(index + slides.length) % slides.length];
+        track.scrollTo({ left: slide.offsetLeft, behavior: 'instant' });
       };
+      const move = (step: number) => show(active() + step);
+      const update = () => {
+        const index = active();
+        count.textContent = (index + 1) + ' / ' + slides.length;
+        buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      };
+      if (thumbnails) thumbnails.hidden = false;
+      buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
       this.querySelector('[data-prev]')?.addEventListener('click', () => move(-1));
       this.querySelector('[data-next]')?.addEventListener('click', () => move(1));
-      track.addEventListener('scroll', () => {
-        count.textContent = (active() + 1) + ' / ' + slides.length;
-      }, { passive: true });
+      track.addEventListener('scroll', update, { passive: true });
+      update();
       track.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault();
@@ -54,3 +69,21 @@ const { photos, label, featured = false } = Astro.props;
   }
   customElements.define('photo-gallery', PhotoGallery);
 </script>
+<style>
+  .thumbnails:not([hidden]) {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap;
+    margin-top: .7rem;
+  }
+  .thumbnails button {
+    width: clamp(44px, calc((100% - 2.8rem) / 8), 76px);
+    border: 2px solid transparent;
+    padding: 2px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .thumbnails button:is(:hover, [aria-pressed="true"]) { border-color: var(--blue); }
+  .thumbnails img { width: 100%; height: 100%; aspect-ratio: 10 / 7; object-fit: cover; }
+</style>

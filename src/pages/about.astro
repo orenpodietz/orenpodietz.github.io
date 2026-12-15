@@ -4,7 +4,14 @@ import Portrait from '../components/Portrait.astro';
 import { projectUrl } from '../lib/portfolio';
 ---
 <Layout title="About Me" active="About Me">
-  <section class="about"><div><h1>About me</h1><p class="lead">I’m Oren Podietz, a senior at The Leffell School. I’m interested in aerospace and mechanical engineering.</p>
-  <p>In the <a href={projectUrl('leffell-space-program')}>Leffell Space Program</a>, I calculated the mass budget and landing predictions for HAB-1. On HAB-2, I served as Flight Director for Mission Operations, coordinating our launch crew and working with the Systems team.</p>
-  <p>Back at school, I like making things with what’s on hand. Two spare airplane motors and some Styrofoam became my <a href={projectUrl('hovercraft')}>hovercraft</a>.</p></div><Portrait /></section>
+  <section class="about">
+    <div>
+      <h1>About me</h1>
+      <p class="lead">I’m Oren Podietz, a senior at The Leffell School interested in aerospace and mechanical engineering.</p>
+      <p>In ninth grade, I modeled a tiny <a href={projectUrl('space-themed-booknook')}>satellite</a> to hang inside a booknook. That same year, I got to work with LunaSat circuit boards and help design a lunar payload.</p>
+      <p>By junior year, I was plotting landing sites for our first high-altitude balloon. As a senior, I led Mission Operations for <a href={projectUrl('leffell-space-program') + '#hab-2'}>HAB-2</a>. Part of my job was teaching the next crew how to prepare for launch.</p>
+      <p>I also like building things with what’s on hand. Two spare airplane motors and some Styrofoam became a <a href={projectUrl('hovercraft')}>hovercraft</a>. As a cross-country runner, I had a personal reason to work on <a href={projectUrl('roller-recovery')}>Roller Recovery</a> with my teammates.</p>
+    </div>
+    <Portrait />
+  </section>
 </Layout>

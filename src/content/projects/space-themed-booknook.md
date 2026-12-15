@@ -24,4 +24,6 @@ model:
   views: media/booknook-satellite-views.webp
 ---
 
-I modeled the hanging satellite in Fusion 360 and designed the wood plate at the bottom of the scene. I wired a motion sensor to light the stars when someone came near. A teammate handled the motor.
+I wanted the stars to come on when someone approached our miniature space scene. I wired a passive infrared motion sensor and programmed five white LEDs to light up when it detected movement. A teammate wired and programmed the stepper motor.
+
+I modeled the hanging satellite in Fusion 360 and drew the shuttle artwork for the wooden baseplate in Adobe Illustrator. You can rotate my original satellite model below.

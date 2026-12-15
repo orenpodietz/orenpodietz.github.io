@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
-import { getProjects } from '../../lib/portfolio';
+import { getProjects, url } from '../../lib/portfolio';
 const projects = await getProjects();
 const pictured = projects.filter(project => project.data.cover);
 const notes = projects.filter(project => !project.data.cover);
@@ -10,4 +10,15 @@ const notes = projects.filter(project => !project.data.cover);
   <header class="page-header"><h1>Projects</h1></header>
   <div class="project-grid">{pictured.map(project => <ProjectPreview {project} />)}</div>
   {notes.length > 0 && <section class="project-notes"><h2>Project notes</h2><div class="notes-grid">{notes.map(project => <ProjectPreview {project} />)}</div></section>}
+  <section class="project-notes">
+    <h2>More engineering experience</h2>
+    <ul>
+      <li><a href={url('resume/#ariss')}>ISS amateur radio proposal</a></li>
+      <li><a href={url('resume/#glee')}>GLEE / LEAP lunar workshop</a></li>
+      <li><a href={url('resume/#robotics')}>VEX Robotics</a></li>
+    </ul>
+  </section>
 </Layout>
+<style>
+  ul { display: flex; flex-wrap: wrap; gap: .8rem 2rem; padding: 0; margin: 1rem 0 2.2rem; list-style: none; }
+</style>

@@ -44,19 +44,17 @@ a:hover { color: #143a4f; }
 .intro-note { margin: 1rem 0 1.6rem; color: var(--body); max-width: 43ch; }
 .button { display: inline-block; color: white; background: var(--blue); text-decoration: none; border-radius: 3px; font-weight: 530; padding: .64rem 1.05rem; }
 .button:hover { color: white; background: #244b60; }
-.gallery { display: block; min-width: 0; position: relative; }
-.gallery-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.gallery { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr); }
+.gallery-track { grid-area: 1 / 1; position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain; }
 .gallery:has(.gallery-controls:not([hidden])) .gallery-track { scrollbar-width: none; }
 .gallery-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 .gallery-frame { background: #edf0ef; aspect-ratio: 1.47; border-radius: 4px; overflow: hidden; }
 .gallery-frame img { width: 100%; height: 100%; object-fit: contain; }
-.gallery-feature .gallery-frame { aspect-ratio: 1.55; }
-.gallery-feature .gallery-slide:first-child .gallery-frame img { object-fit: cover; }
 figcaption, .meta { color: var(--body); font-size: .91rem; line-height: 1.45; }
 figcaption { padding-top: .7rem; }
 .gallery-slide figcaption { padding-bottom: .35rem; }
 .gallery:has(.gallery-controls) figcaption { padding-right: 7.6rem; min-height: 3.1rem; }
-.gallery-controls { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: .3rem; height: 3rem; background: var(--paper); }
+.gallery-controls { grid-area: 1 / 1; place-self: end; z-index: 1; display: flex; align-items: center; gap: .3rem; height: 3rem; background: var(--paper); }
 .gallery-controls[hidden] { display: none; }
 .gallery-controls button { display: grid; place-content: center; width: 2.05rem; height: 2.05rem; padding: 0 0 .14em; border: 1px solid #bdc8cb; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; font: 1.5rem/1 Arial,sans-serif; }
 .gallery-controls button:hover { background: #e7edef; }
@@ -81,6 +79,13 @@ figcaption { padding-top: .7rem; }
 .prose h2 { font-size: 1.65rem; margin: 1.6rem 0 .55rem; color: var(--ink); }
 .prose h2:first-child { margin-top: 0; }
 .prose h3 { margin: 1rem 0 .3rem; }
+.prose strong { color: var(--ink); }
+.prose table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: .7rem; font-variant-numeric: tabular-nums; }
+.prose :is(th, td) { padding: .45rem .25rem; border-bottom: 1px solid var(--rule); }
+.prose details[open] summary { margin-bottom: .65rem; }
+@media (min-width: 761px) and (min-height: 670px) {
+  .case-body .gallery { position: sticky; top: 1.5rem; }
+}
 .prose p + p, .about p + p { margin-top: 1rem; }
 .resources { margin: 1.4rem 0; display: grid; gap: .5rem; }
 details { margin-top: 1.5rem; }

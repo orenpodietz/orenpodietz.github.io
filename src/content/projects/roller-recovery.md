@@ -2,7 +2,7 @@
 title: Roller Recovery
 order: 7
 discipline: Product design
-summary: My team designed a recovery roller with a textured sleeve, a heating pad, and a vibration motor.
+summary: I helped build and program a heated recovery roller. Our team made eight versions of the design.
 date: 11th grade
 documents:
   - title: View my block diagram (PDF)
@@ -50,12 +50,14 @@ videos:
     src: media/roller-heating-test.mp4
 ---
 
-I wanted a recovery roller I could use after practices and games. My teammates and I explored how to fit a heating pad and vibration motor inside a textured roller.
+After practices and games, I wanted to be able to use heat and vibration while rolling out my muscles. My teammates and I explored how to fit both features inside a roller with a removable textured sleeve.
 
 ## My part
 
-I shared responsibility for coding the motors and heating device and for fabricating the roller. My block diagram mapped out where the power, temperature sensor, heating pad, and vibration motor would connect.
+I helped fabricate the roller and write the code for the heating pad and vibration motor. I drew the block diagram to show how the controller, temperature sensor, and battery connected to both features.
 
 ## From CAD to the workbench
 
-We tried a smooth core, a textured sleeve, and several ring shapes. We tested the heating circuit separately so we could read the temperature while the pad was running. When we showed the project to users, they liked the heat and asked about battery life and portability.
+In version three, the textured sleeve slid over a smooth core. We went on to try different shapes for the rings and their rims. The gallery shows all eight versions.
+
+On the bench, we ran the heating pad while reading the temperature sensor. When we showed the prototype to users, they liked the heat and asked about battery life and portability.
