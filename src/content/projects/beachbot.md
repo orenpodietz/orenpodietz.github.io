@@ -1,8 +1,8 @@
 ---
 title: BeachBot
-order: 5
+order: 6
 discipline: Robotics
-summary: I modeled the collection arm for a beach-cleaning robot that my team designed to spot and scoop up litter.
+summary: I designed the mechanism that connects BeachBot’s scoop to two servos and worked on the code that moves the arms.
 date: 10th grade
 cover:
   src: ../../assets/projects/beachbot.jpg
@@ -27,10 +27,15 @@ gallery:
   - src: ../../assets/projects/beach-linkage.jpg
     alt: Hand-drawn positions of a moving linkage
     caption: Sketching how the mechanism would move.
-model:
-  name: Collection arm
-  file: media/beachbot-arm.stl
-  views: media/beachbot-arm-views.webp
+models:
+  - name: Collection arm
+    file: media/beachbot-arm.stl
+    views: media/beachbot-arm-views.webp
+    note: I modeled the arm that transfers motion from the servo to the scoop.
+  - name: Servo connector
+    file: media/beachbot-connector.stl
+    views: media/beachbot-connector-views.webp
+    note: This trial part connects the arm to the rotating horn of a servo.
 documents:
   - title: Flowchart and block diagram (PDF)
     href: media/beachbot-design.pdf
@@ -38,6 +43,6 @@ documents:
 
 My team designed BeachBot around two tasks. A camera would spot litter, then a pair of motorized arms would tip a scoop into a collection bin. We used ping-pong balls as stand-ins for litter while testing the camera.
 
-I worked with a teammate on the connection between the arm and the servo. I modeled the arm in CAD and tried a connector that attached it to the rotating part of the servo. The gallery shows how we went from pencil sketches to a prototype body and mesh scoop.
+I started with a cardboard cutout and worked with teammates in Fusion 360 to model the arm mechanism. We printed the arms and fitted them to two servos. I worked on the arm-control code while teammates handled the camera, wheels, and integration.
 
 We took turns managing the team. During my turn, I kept a record of our design changes and progress on the prototype.

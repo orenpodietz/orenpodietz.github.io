@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/portfolio';
+interface Props { videos: CollectionEntry<'projects'>['data']['videos']; }
+const { videos } = Astro.props;
+---
+<section class:list={['films', { pair: videos.length > 1 }]} aria-label="Project footage">
+  {videos.map((video, i) => (
+    <figure id={'film-' + i}>
+      <h2>{video.title}</h2>
+      <video class:list={[{portrait: video.portrait}]} controls playsinline preload="none" aria-label={video.title} poster={video.poster && url(video.poster)}>
+        <source src={url(video.src)} type="video/mp4" />
+        {video.captions && <track kind="captions" label="English · Scene descriptions" srclang="en" src={url(video.captions)} />}
+      </video>
+      <figcaption>
+        {video.description && <p>{video.description}</p>}
+        <a href={url(video.src)}>Open video</a>
+        {video.credit && <details>
+          <summary>Music credits</summary>
+          <a href={video.credit.link}>{video.credit.name}</a> · <a href={video.credit.license}>CC BY 4.0</a>
+        </details>}
+      </figcaption>
+    </figure>
+  ))}
+</section>
+<style>
+  .films { display:grid; gap:2rem; padding:2rem 0; margin-top:2.5rem; border-top:1px solid var(--rule); }
+  figure { max-width:820px; min-width:0; width:100%; }
+  h2 { font-size:clamp(1.65rem,3vw,2.2rem); margin-bottom:1rem; }
+  video { width:min(100%, 115.55vh); max-height:65vh; aspect-ratio:16/9; background:#17232a; border-radius:3px; }
+  video.portrait { aspect-ratio:9/16; width:min(100%, 36.56vh, 400px); }
+  figcaption p { max-width:60ch; margin-bottom:.45rem; }
+  details { margin-top:.45rem; }
+  @media(min-width:880px) { .pair { grid-template-columns:1.4fr 1fr; align-items:start; } }
+</style>

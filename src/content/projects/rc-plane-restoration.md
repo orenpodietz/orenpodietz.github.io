@@ -1,8 +1,8 @@
 ---
 title: RC Plane Restoration
-order: 3
+order: 5
 discipline: Aircraft
-summary: I helped get a radio-controlled Warthog back in the air and documented its wiring, controls, and landing gear.
+summary: I worked on the motors and repaired the rudder and aileron servos on a radio-controlled Warthog.
 cover:
   src: ../../assets/projects/plane.jpg
   alt: The restored green RC Warthog photographed from above
@@ -10,6 +10,8 @@ cover:
 videos:
   - title: Warthog’s first flight after restoration · silent excerpt
     src: media/first-flight-silent.mp4
+    poster: media/first-flight-silent-poster.jpg
+    jump: Watch the first flight · 12 sec
 gallery:
   - src: ../../assets/projects/rc-underside.jpg
     alt: Underside of the Warthog with its wings, twin fans, and tail in view
@@ -31,8 +33,8 @@ gallery:
     caption: The main landing gear.
 ---
 
-In my junior and senior years, I spent time in robotics working on RC aircraft. On the Warthog, I photographed how the parts fit together, from the battery leads inside the cockpit to the wheel and strut of the main landing gear.
+In my junior and senior years, I worked on RC aircraft with the robotics team. For the Warthog, we wanted to get the plane from the workbench back into the air.
 
 The close-up of the right wing shows how the plane rolls. A servo moves a short pushrod, which raises or lowers the aileron at the back of the wing. You can see both linkages in the photo of the underside.
 
-The video shows the Warthog back in the air after the restoration.
+I also documented the wiring, battery connections, and landing gear. The video shows the Warthog’s first flight after the restoration.

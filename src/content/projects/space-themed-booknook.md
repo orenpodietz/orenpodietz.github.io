@@ -1,8 +1,9 @@
 ---
 title: Space-Themed Booknook
-order: 6
+order: 7
+feature: stars
 discipline: Electronics
-summary: I made a model satellite and motion-activated stars for a miniature space scene.
+summary: I modeled a miniature satellite and programmed five stars to light up when someone approached our space scene.
 date: 9th grade
 cover:
   src: ../../assets/projects/booknook.jpg
@@ -18,10 +19,12 @@ gallery:
   - src: ../../assets/projects/booknook-artwork.jpg
     alt: Space shuttle illustration from the wooden plate design
     caption: A detail from my cover artwork.
-model:
-  name: Hanging satellite
-  file: media/booknook-satellite.stl
-  views: media/booknook-satellite-views.webp
+models:
+  - name: Hanging satellite
+    file: media/booknook-satellite.stl
+    views: media/booknook-satellite-views.webp
+    note: I designed this satellite in Fusion 360 to hang above the miniature landscape.
+
 ---
 
 I wanted the stars to come on when someone approached our miniature space scene. I wired a passive infrared motion sensor and programmed five white LEDs to light up when it detected movement. A teammate wired and programmed the stepper motor.

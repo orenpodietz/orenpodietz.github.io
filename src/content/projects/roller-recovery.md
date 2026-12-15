@@ -1,13 +1,15 @@
 ---
 title: Roller Recovery
-order: 7
+order: 2
+feature: roller
 discipline: Product design
-summary: I helped build and program a heated recovery roller. Our team made eight versions of the design.
+summary: After cross-country practice, I wanted a roller that could also provide heat. I printed the electronics holder and worked on the heating circuit.
 date: 11th grade
 documents:
   - title: View my block diagram (PDF)
     href: media/roller-recovery-diagram.pdf
 cover:
+  version: 3
   src: ../../assets/projects/roller-textured.jpg
   alt: White roller with a textured sleeve partially slid over its smooth core
   caption: Version 3. The textured sleeve slides over the core.
@@ -17,25 +19,32 @@ gallery:
     caption: The sleeve design in CAD.
   - src: ../../assets/projects/roller-v1.jpg
     alt: Black ring on the workbench
-    caption: Version 1 of our roller prototype.
+    version: 1
+    caption: Version 1. Our first ring prototype.
   - src: ../../assets/projects/roller-v2.jpg
     alt: White cylindrical core standing on end
-    caption: Version 2 of our roller prototype.
+    version: 2
+    caption: Version 2. The hollow core, before fitting the sleeve.
   - src: ../../assets/projects/roller-v4.jpg
     alt: White ring with a rim around its opening
-    caption: Version 4 of our roller prototype.
+    version: 4
+    caption: Version 4. A raised rim around the opening.
   - src: ../../assets/projects/roller-v5.jpg
     alt: Two white roller parts set side by side
-    caption: Version 5 of our roller prototype.
+    version: 5
+    caption: Version 5. Two printed parts side by side.
   - src: ../../assets/projects/roller-v6.jpg
     alt: Two ring prototypes on the workbench
-    caption: Version 6 of our roller prototype.
+    version: 6
+    caption: Version 6. Comparing the profiles of two rings.
   - src: ../../assets/projects/roller-v7.jpg
     alt: Pair of rings with different rim profiles
-    caption: Version 7 of our roller prototype.
+    version: 7
+    caption: Version 7. A pair of rings with different rim shapes.
   - src: ../../assets/projects/roller-v8.jpg
     alt: Single white ring with a ridged outer wall
-    caption: Version 8 of our roller prototype.
+    version: 8
+    caption: Version 8. A ridged outer wall on the eighth version.
   - src: ../../assets/projects/roller-heating.jpg
     alt: Heating pad and temperature sensor wired to a controller
     caption: Testing the heating pad and temperature sensor together.
@@ -48,16 +57,16 @@ gallery:
 videos:
   - title: Heating circuit bench test · excerpt
     src: media/roller-heating-test.mp4
+    poster: media/roller-heating-test-poster.jpg
+    jump: Watch the heating test · 12 sec
 ---
 
-After practices and games, I wanted to be able to use heat and vibration while rolling out my muscles. My teammates and I explored how to fit both features inside a roller with a removable textured sleeve.
+My teammates and I wanted heat and vibration in a roller with a removable textured sleeve. We needed room for the electronics inside the roller while keeping the outside comfortable to use.
 
 ## My part
 
-I helped fabricate the roller and write the code for the heating pad and vibration motor. I drew the block diagram to show how the controller, temperature sensor, and battery connected to both features.
+I printed the roller and its electronics holder, then checked that the two parts clicked together and stayed in place. I wired the heating pad, worked on its control code, and drew a block diagram showing how the battery, controller, sensor, and motor fit into the design.
 
 ## From CAD to the workbench
 
-In version three, the textured sleeve slid over a smooth core. We went on to try different shapes for the rings and their rims. The gallery shows all eight versions.
-
-On the bench, we ran the heating pad while reading the temperature sensor. When we showed the prototype to users, they liked the heat and asked about battery life and portability.
+In version three, the textured sleeve slid over a smooth core. We went on to try different shapes for the rings and their rims. On the bench, we ran the heating pad while reading the temperature sensor. When we showed the prototype to users, they liked the heat and asked about battery life and portability.

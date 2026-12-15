@@ -10,11 +10,16 @@ const { photos, label } = Astro.props;
 ---
 <photo-gallery class="gallery" role="region" aria-label={label}>
   <div class="gallery-track" tabindex={photos.length > 1 ? 0 : undefined} aria-label={label}>
-    {photos.map((photo, index) => <figure class="gallery-slide">
+    {photos.map((photo, index) => <figure id={`photo-${index + 1}`} class="gallery-slide">
       <div class="gallery-frame">
         <Image src={photo.src} alt={photo.alt} widths={[400, 720, 1100, 1440]} sizes="(max-width: 760px) 92vw, 640px" format="webp" loading={index === 0 ? 'eager' : 'lazy'} />
+        <button hidden type="button" class="zoom" aria-label={'Enlarge photo ' + (index + 1) + '. ' + photo.alt}>
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/>
+          </svg>
+        </button>
       </div>
-      {photo.caption && <figcaption>{photo.caption}</figcaption>}
+      {photo.caption && <figcaption><span>{photo.caption}</span> {photo.source && <a href={photo.source.href}>{photo.source.title}</a>}</figcaption>}
     </figure>)}
   </div>
   {photos.length > 1 && <div class="gallery-controls" hidden>
@@ -22,13 +27,22 @@ const { photos, label } = Astro.props;
     <span class="gallery-count" aria-live="polite" aria-atomic="true">1 / {photos.length}</span>
     <button type="button" data-next aria-label="Next photo">›</button>
   </div>}
-  {photos.length >= 4 && <div class="thumbnails" role="group" aria-label="Choose a photo" hidden>
+  {photos.length >= 4 && <div class="thumbnails" style={{ "--count": photos.length, "--half": Math.ceil(photos.length / 2) }} role="group" aria-label="Choose a photo" hidden>
     {photos.map((photo, index) => (
       <button type="button" aria-label={`Show photo ${index + 1}. ${photo.alt}`} aria-pressed={index === 0}>
         <Image src={photo.src} alt="" width={160} height={112} fit="cover" format="webp" loading="lazy" />
       </button>
     ))}
   </div>}
+  <dialog aria-label={label + ' enlarged'}>
+    <form method="dialog"><button class="close-view">Close ×</button></form>
+    <img class="enlarged" alt="" />
+    <div class="dialog-tools">
+      {photos.length > 1 && <button type="button" data-back aria-label="Previous enlarged photo">‹</button>}
+      <p aria-live="polite"></p>
+      {photos.length > 1 && <button type="button" data-forward aria-label="Next enlarged photo">›</button>}
+    </div>
+  </dialog>
 </photo-gallery>
 <script>
   class PhotoGallery extends HTMLElement {
@@ -36,54 +50,121 @@ const { photos, label } = Astro.props;
       const track = this.querySelector<HTMLElement>('.gallery-track');
       const controls = this.querySelector<HTMLElement>('.gallery-controls');
       const slides = Array.from(this.querySelectorAll<HTMLElement>('figure'));
-      if (!track || !controls || slides.length < 2) return;
-
-      controls.hidden = false;
-      const count = this.querySelector<HTMLElement>('.gallery-count')!;
+      if (!track || !slides.length) return;
+      const dialog = this.querySelector('dialog')!;
+      const large = dialog.querySelector('img')!;
+      const count = this.querySelector('.gallery-count');
       const thumbnails = this.querySelector<HTMLElement>('.thumbnails');
       const buttons = this.querySelectorAll<HTMLButtonElement>('.thumbnails button');
-      const active = () => Math.round(track.scrollLeft / track.getBoundingClientRect().width);
+      const openers = this.querySelectorAll<HTMLButtonElement>('.zoom');
+      let current = 0;
+      const update = (index: number) => {
+        current = Math.max(0, Math.min(index, slides.length - 1));
+        if (count) count.textContent = (current + 1) + ' / ' + slides.length;
+        buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+        openers.forEach((button, i) => button.hidden = i !== current);
+      };
       const show = (index: number) => {
-        const slide = slides[(index + slides.length) % slides.length];
-        track.scrollTo({ left: slide.offsetLeft, behavior: 'instant' });
+        update((index + slides.length) % slides.length);
+        track.scrollTo({ left: slides[current].offsetLeft, behavior: 'instant' });
+        if (dialog.open) {
+          const slide = slides[current];
+          const src = slide.querySelector('img')!;
+          large.alt = src.alt;
+          large.sizes = '100vw';
+          large.srcset = src.srcset;
+          large.src = src.src;
+          dialog.querySelector('p')!.textContent = (current + 1) + ' / ' + slides.length + '  ·  ' +
+            (slide.querySelector('figcaption span')?.textContent || src.alt);
+        }
       };
-      const move = (step: number) => show(active() + step);
-      const update = () => {
-        const index = active();
-        count.textContent = (index + 1) + ' / ' + slides.length;
-        buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      };
+      if (controls) controls.hidden = false;
       if (thumbnails) thumbnails.hidden = false;
       buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
-      this.querySelector('[data-prev]')?.addEventListener('click', () => move(-1));
-      this.querySelector('[data-next]')?.addEventListener('click', () => move(1));
-      track.addEventListener('scroll', update, { passive: true });
-      update();
-      track.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-          event.preventDefault();
-          move(event.key === 'ArrowLeft' ? -1 : 1);
-        }
+      openers.forEach((button, index) => button.addEventListener('click', () => {
+        dialog.showModal();
+        show(index);
+      }));
+      dialog.addEventListener('close', () => openers[current].focus({ preventScroll: true }));
+      this.querySelectorAll('[data-prev],[data-back]').forEach(b => b.addEventListener('click', () => show(current - 1)));
+      this.querySelectorAll('[data-next],[data-forward]').forEach(b => b.addEventListener('click', () => show(current + 1)));
+      track.addEventListener('scroll', () => {
+        if (!dialog.open) update(Math.round(track.scrollLeft / track.getBoundingClientRect().width));
+      }, { passive: true });
+      let startX = 0, startY = 0;
+      large.addEventListener('touchstart', e => {
+        startX = e.touches.length === 1 ? e.touches[0].clientX : NaN;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      large.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > Math.max(45, Math.abs(e.changedTouches[0].clientY - startY)))
+          show(current + (dx < 0 ? 1 : -1));
+      });
+      for (const target of [track, dialog] as HTMLElement[]) {
+        target.addEventListener('keydown', e => {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          const focusPhoto = document.activeElement === openers[current];
+          show(current + (e.key === 'ArrowLeft' ? -1 : 1));
+          if (focusPhoto) openers[current].focus({ preventScroll: true });
+        });
+      }
+      const followPhotoLink = () => {
+        const match = /^#photo-(\d+)$/.exec(location.hash);
+        if (match && Number(match[1]) >= 1 && Number(match[1]) <= slides.length) show(Number(match[1]) - 1);
+      };
+      show(0);
+      followPhotoLink();
+      window.addEventListener('hashchange', followPhotoLink);
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#photo-"]').forEach(a => {
+        a.addEventListener('click', () => show(Number(a.hash.slice(7)) - 1));
       });
     }
   }
   customElements.define('photo-gallery', PhotoGallery);
 </script>
 <style>
+  .gallery-frame { position:relative; }
+  .zoom { cursor:zoom-in; position:absolute; inset:0; background:none; padding:0; border:0; color:white; width:100%; }
+  .zoom:focus-visible { outline-offset:-4px; }
+  .zoom svg { position:absolute; top:.65rem; right:.65rem; background:#18262cbb; border-radius:3px; padding:4px; }
+  :global(html:has(photo-gallery dialog[open])) { overflow:hidden; }
+  dialog { background:#132027; color:#fff; padding:0; margin:0; inset:0; width:100%; max-width:none; height:100dvh; max-height:none; border:0; }
+  dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+  dialog form { justify-self:end; padding:.6rem .85rem; }
+  dialog button { font:inherit; cursor:pointer; color:white; background:transparent; border:1px solid #84969e; min-width:48px; min-height:46px; border-radius:3px; padding:0 .8rem; }
+  dialog button:focus-visible { outline-color:white; }
+  .enlarged { width:100%; height:100%; object-fit:contain; touch-action:pan-y pinch-zoom; }
+  .dialog-tools { display:flex; align-items:center; justify-content:center; gap:1rem; padding:1rem; }
+  .dialog-tools p { text-align:center; max-width:60ch; font-size:.94rem; }
+  .dialog-tools button { font-size:1.8rem; }
+  .gallery { container-type:inline-size; }
   .thumbnails:not([hidden]) {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: .4rem;
-    flex-wrap: wrap;
-    margin-top: .7rem;
+    grid-column:1 / -1;
+    display:grid;
+    grid-template-columns:repeat(var(--count), minmax(0, 76px));
+    gap:.35rem;
+    margin-top:.7rem;
+  }
+  /* Split long galleries into balanced rows on narrower screens. */
+  @container (max-width: 600px) {
+    .thumbnails:has(button:nth-child(10)):not([hidden]) { grid-template-columns:repeat(var(--half), minmax(0, 76px)); }
+  }
+  @container (max-width: 455px) {
+    .thumbnails:has(button:nth-child(7)):not([hidden]) { grid-template-columns:repeat(var(--half), minmax(0, 76px)); }
+  }
+  @container (max-width: 310px) {
+    .thumbnails:has(button:nth-child(10)):not([hidden]) { grid-template-columns:repeat(4, minmax(0, 76px)); }
   }
   .thumbnails button {
-    width: clamp(44px, calc((100% - 2.8rem) / 8), 76px);
+    min-width:0;
+    min-height:44px;
     border: 2px solid transparent;
     padding: 2px;
     background: transparent;
     cursor: pointer;
   }
   .thumbnails button:is(:hover, [aria-pressed="true"]) { border-color: var(--blue); }
-  .thumbnails img { width: 100%; height: 100%; aspect-ratio: 10 / 7; object-fit: cover; }
+  .thumbnails img { width: 100%; height:auto; aspect-ratio: 10 / 7; object-fit: cover; }
 </style>

@@ -4,6 +4,28 @@ import { email } from '../lib/portfolio';
 ---
 <Layout title="Contact" active="Contact"
   description="Contact Oren Podietz about his aerospace and mechanical engineering projects, high-altitude balloon flights, or internship opportunities.">
-  <header class="page-header"><h1>Contact</h1><p class="lead">If you’d like to ask about a project or talk engineering, you can reach me by email.</p>
-  <a class="contact-email" href={'mailto:' + email}>{email}</a></header>
+  <header class="page-header"><h1>Contact</h1><p class="lead">I’d love to hear from you about engineering projects, internships, or opportunities to work together.</p>
+  <a class="contact-email" href={'mailto:' + email}>{email}</a>
+  <button class="copy-email" hidden>Copy email</button>
+  <span role="status"></span></header>
+  <script>
+    const copy = document.querySelector<HTMLButtonElement>('.copy-email')!;
+    const address = document.querySelector<HTMLElement>('.contact-email')!;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      const status = copy.nextElementSibling!;
+      try {
+        await navigator.clipboard.writeText(address.innerText.trim());
+        status.textContent = 'Email copied.';
+      } catch {
+        window.getSelection()?.selectAllChildren(address);
+        status.textContent = 'Address selected. Use Copy to save it.';
+      }
+    });
+  </script>
+  <style>
+    .contact-email { margin-bottom: 1rem; }
+    .copy-email { margin: 0 .6rem; font: inherit; color: var(--blue); padding: .4rem .7rem; background: transparent; border: 1px solid var(--blue); border-radius: 3px; cursor: pointer; }
+    [role=status] { display: block; font-size: .95rem; }
+  </style>
 </Layout>

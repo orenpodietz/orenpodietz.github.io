@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+type Data = CollectionEntry<'projects'>['data'];
+interface Props { feature: NonNullable<Data['feature']>; photos: Data['gallery'] }
+const { feature, photos } = Astro.props;
+const versions = photos.filter(p => p.version).sort((a, b) => a.version! - b.version!);
+const headings = {
+  forecast: 'Reading a flight prediction',
+  motors: 'One motor for lift, one for thrust',
+  stars: 'How the stars light up',
+  roller: 'Eight versions of the roller',
+  impulse: 'What does specific impulse tell us?'
+};
+const steps = {
+  forecast: [
+    ['Launch site', 'Our team compared possible launch sites. A small change in the starting point could change the predicted landing area.'],
+    ['Wind drift', 'The wind can change direction at different heights. Those changes bend the predicted path as the balloon climbs and the payload descends.'],
+    ['Landing area', 'The endpoint gave us a place to start planning recovery. We repeated predictions as forecasts changed.']
+  ],
+  motors: [
+    ['Lift', 'The fan blows air under the foam deck. The skirt I designed slows the air escaping around the edges so the craft can ride on a cushion of air.'],
+    ['Thrust', 'The upright motor pushes air behind the craft. That pushes the hovercraft forward.']
+  ],
+  stars: [
+    ['No motion', 'The sensor reads LOW. The five white LEDs are off.'],
+    ['Motion detected', 'The sensor reads HIGH. My program switches on the five LEDs to make the stars light up.']
+  ],
+  impulse: [
+    ['Chemical', 'About 450 seconds. This chemical engine burns fuel with an oxidizer to produce hot exhaust.'],
+    ['Nuclear thermal', 'About 900 seconds. A reactor heats hydrogen. In this example, the engine uses roughly half as much propellant per second.']
+  ],
+  roller: []
+}[feature];
+const illustration = feature === 'stars' ? photos.find(p => p.src.src.includes('book-circuit')) ?? photos[2] : photos[0];
+---
+<section id="explore">
+  <h2>{headings[feature]}</h2>
+  {feature === 'roller' ? <>
+    <p>Choose two versions to compare the shapes of the core, sleeve, and rings.</p>
+    <div class="compare">
+      {[3, 8].map((initial, side) => <version-picker>
+        <label>Prototype {side === 0 ? 'A' : 'B'}
+          <select>
+            {versions.map(p => <option value={p.version} selected={p.version === initial}>Version {p.version}</option>)}
+          </select>
+        </label>
+        <div aria-live="polite">
+          {versions.map(p => <figure hidden={p.version !== initial}>
+            <Image src={p.src} alt={p.alt} width={520} format="webp" loading="lazy" />
+            <figcaption>{p.caption}</figcaption>
+          </figure>)}
+        </div>
+      </version-picker>)}
+    </div>
+  </> : <project-diagram data-kind={feature}>
+    <div class="visual">
+      {feature === 'forecast' ? (
+        <svg class="route" viewBox="0 0 540 318" role="img" aria-label="Schematic of one HAB-2 team forecast with a winding path between a proposed launch and landing point">
+          <defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#c9d7da" /></pattern></defs>
+          <rect width="540" height="318" fill="url(#grid)" />
+          <g transform="translate(0,10)">
+            <path d="M73 54 C68 73 87 105 50 163 C38 186 25 211 53 194 Q118 130 175 141 C238 153 286 141 341 155 L353 161 L352 172 L382 177 L444 174 Q466 138 477 141 Q500 144 491 187 L455 270" fill="none" stroke="#305f78" stroke-width="4" stroke-linecap="round" />
+            {[ [73,54],[257,148],[455,270] ].map(([x,y],i) => <g class="pin" data-step={i}><circle cx={x} cy={y} r="19"/><text x={x} y={y+7} text-anchor="middle">{i+1}</text></g>)}
+          </g>
+        </svg>
+      ) : illustration && <Image src={illustration.src} alt={illustration.alt} width={850} format="webp" loading="lazy" />}
+      {feature === 'motors' && <div aria-hidden="true" class="pins"><span class="pin" data-step="0">1</span><span class="pin" data-step="1">2</span></div>}
+      {feature === 'stars' && <div class="leds" aria-hidden="true">{Array.from({length:5}, () => <i />)}</div>}
+    </div>
+    <div class="explanation">
+      {feature === 'forecast' && <p class="aside">One of our HAB-2 forecasts showed this possible route. The sketch leaves out the exact launch and landing locations.</p>}
+      {feature === 'stars' && <p class="aside">Simulate the motion sensor to see what happens to the five LEDs.</p>}
+      {feature === 'impulse' && <p class="aside">Specific impulse tells us how efficiently a rocket uses propellant. Compare two examples from NASA at the same thrust.</p>}
+      <div class="switches" role="group" aria-label={headings[feature]}>
+        {steps.map(([title],i) => <button type="button" aria-pressed={i === 0}>{['motors','forecast'].includes(feature) && (i+1) + '. '}{title}</button>)}
+      </div>
+      <div aria-live="polite">
+        {steps.map(([,text],i) => <p data-info hidden={i !== 0}>{text}</p>)}
+      </div>
+      {feature === 'stars' && <details>
+        <summary>My Arduino code for the stars</summary>
+        <p>Excerpt from our combined sketch, with the motor commands omitted.</p>
+        <pre><code>{`val = digitalRead(pir);
+if (val == HIGH) {
+  digitalWrite(LED1, HIGH);
+  digitalWrite(LED2, HIGH);
+  digitalWrite(LED3, HIGH);
+  digitalWrite(LED4, HIGH);
+  digitalWrite(LED5, HIGH);
+}`}</code></pre>
+      </details>}
+    </div>
+  </project-diagram>}
+</section>
+<script>
+  class VersionPicker extends HTMLElement {
+    connectedCallback() {
+      const picker = this.querySelector('select')!;
+      const update = () => this.querySelectorAll('figure').forEach((f,i) => f.hidden = i !== picker.selectedIndex);
+      picker.addEventListener('change', update);
+      update();
+    }
+  }
+  customElements.define('version-picker', VersionPicker);
+  class ProjectDiagram extends HTMLElement {
+    connectedCallback() {
+      const buttons = this.querySelectorAll('button');
+      const notes = this.querySelectorAll<HTMLElement>('[data-info]');
+      const pins = this.querySelectorAll('[data-step]');
+      const select = (n: number) => {
+        buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(n === i)));
+        notes.forEach((note,i) => note.hidden = n !== i);
+        pins.forEach((pin,i) => pin.classList.toggle('on', n === i));
+        this.classList.toggle('lit', n === 1);
+      };
+      buttons.forEach((b,i) => b.addEventListener('click', () => select(i)));
+      pins.forEach((pin,i) => pin.addEventListener('click', () => select(i)));
+      select(0);
+    }
+  }
+  customElements.define('project-diagram', ProjectDiagram);
+</script>
+<style>
+  section { margin-top:2rem; padding-top:2rem; border-top:1px solid var(--rule); }
+  h2 { font-size:clamp(1.7rem, 3vw, 2.25rem); margin-bottom:.8rem; }
+  p { color:var(--body); max-width:60ch; }
+  project-diagram, .compare { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr); gap:2.7rem; align-items:center; margin:1.3rem 0; }
+  .compare {grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; align-items:start; max-width:930px; }
+  .visual { position:relative; background:#f3f6f7; border-radius:3px; overflow:hidden; }
+  .visual img, .route { width:100%; display:block; }
+  .switches {display:flex; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
+  .switches:first-child { margin-top:0; }
+  button, select { background:transparent; border:1px solid #7895a4; color:var(--blue); font:inherit; padding:.54rem .75rem; border-radius:3px; min-height:44px; cursor:pointer; }
+  button:hover,select { background:#f2f6f7; }
+  button[aria-pressed=true] { background:var(--blue); color:white; }
+  .aside {font-size:.95rem}
+  .pin { cursor:pointer; }
+  .pin circle { fill:#577682; stroke:white; stroke-width:2; }
+  .pin.on circle { fill:#142c38; stroke:#efbd7a; stroke-width:5; }
+  .pin text {font:bold 21px Arial; fill:white;}
+  .pins .pin { position:absolute; top:48%; left:43%; transform:translate(-50%,-120%); display:grid; place-items:center; width:34px; height:34px; background:#263d49; color:white; border:2px solid white; border-radius:50%; }
+  .pins .pin + .pin { top:43%; left:58%; }
+  .pins .pin:after {content:""; position:absolute; top:100%; height:17px; width:2px; background:white;}
+  .pins .pin.on { outline:3px solid #efbd7a; }
+  .leds {display:flex; justify-content:center; gap:9%; padding:1.25rem; background:#182e3b;}
+  .leds i {width:1rem; height:1rem; border:1px solid #afc5cc; border-radius:50%;}
+  .lit .leds i {background:white; box-shadow:0 0 12px #c6ecff;}
+  version-picker label {display:flex; align-items:center; gap:.85rem; flex-wrap:wrap; color:var(--body); font-size:.94rem; margin-bottom:.7rem;}
+  figure img { width:100%; aspect-ratio:1.3; object-fit:contain; background:#eef1f0; }
+  pre { background:#f2f6f7; font: .9rem/1.45 monospace; padding:1rem; overflow:auto; }
+  .explanation { min-width:0; }
+  @media (max-width:760px) {project-diagram {grid-template-columns:100%;gap:1rem} .compare{gap:.8rem} figure img{aspect-ratio:.83} select{width:100%} }
+</style>

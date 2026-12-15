@@ -1,13 +1,17 @@
 ---
 title: Leffell Space Program
 order: 1
+feature: forecast
 discipline: Aerospace
-summary: I predicted where our first high-altitude balloon would land. For our second flight, I led Mission Operations as Flight Director.
-date: Grades 9–12
+summary: I programmed two temperature sensors for HAB-1, which reached 90,779 feet. On HAB-2, I served as Flight Director for Mission Operations.
+date: Grades 9–12 · HAB-1 and HAB-2 in 2026
 cover:
   src: ../../assets/projects/space-class.webp
   alt: Oren Podietz presenting HAB Missions 101 to a classroom of students
-  caption: I taught my classmates how to launch a high-altitude balloon.
+  caption: Teaching HAB Missions 101 before our second launch.
+  source:
+    title: Read my teacher’s account
+    href: https://blogs.timesofisrael.com/when-my-students-asked-me-to-step-aside/
 gallery:
   - src: ../../assets/projects/payload.jpg
     alt: Teammates gathered around the orange balloon payload in the field
@@ -29,10 +33,26 @@ gallery:
     caption: Our ground station.
   - src: ../../assets/projects/hab-2-recovery.jpg
     alt: Orange balloon payload caught in the branches of a tree
-    caption: The HAB-2 payload after landing.
+    caption: We tracked the HAB-2 payload to this tree. It came home the next morning.
   - src: ../../assets/projects/mission-team.jpg
     alt: Four students standing together on the field
     caption: On the field with the launch team.
+videos:
+  - title: Lev, Leffell’s first astronaut
+    src: media/lev-hab-2.mp4
+    poster: media/lev-hab-2-poster.jpg
+    jump: Watch Lev’s flight · 3:25
+    description: Lev rode aboard HAB-2 in a green Leffell helmet. Watch the launch from the field and see the horizon from Lev’s seat on the payload.
+    credit:
+      name: Escape Velocity by Scott Buckley
+      link: https://www.scottbuckley.com.au/library/escape-velocity/
+      license: https://creativecommons.org/licenses/by/4.0/
+    captions: media/lev-hab-2.vtt
+  - title: HAB-2 liftoff
+    src: media/hab-2-launch.mp4
+    poster: media/hab-2-launch-poster.jpg
+    jump: Watch the launch · 12 sec
+    description: A silent excerpt of the release and the first moments above the field.
 documents:
   - title: My Mission Operations presentation (selected slides, PDF)
     href: media/mission-ops-slides.pdf
@@ -42,13 +62,13 @@ documents:
     href: /#press
 ---
 
-I joined the Leffell Space Program in ninth grade. Our long-term goal is to build a student satellite. Flying balloons gave us a way to test sensors, track a payload, and run a mission together.
+I joined the Leffell Space Program in ninth grade. We’re working toward building a student satellite. Balloon flights let us test our electronics and practice running a mission as a team.
 
 <h2 id="hab-1">HAB-1 · Choosing a launch site</h2>
 
 I worked backward from where we wanted the payload to land. As the forecast changed, I ran flight predictions in SondeHub and plotted the landing points in Google Earth. Those comparisons helped me choose a new launch site for the team.
 
-I added up the mass of our equipment to estimate the lift and helium we needed. I used my estimates of ascent rate, burst altitude, and descent rate to predict how long the flight would take. In May 2026, our balloon reached about **91,000 feet**.
+I added up the mass of our equipment to estimate the lift and helium we needed. I used my estimates of ascent rate, burst altitude, and descent rate to predict how long the flight would take. On May 11, 2026, our balloon reached **90,779 feet**. We [recovered the payload in Hartford, Connecticut](https://blogs.timesofisrael.com/what-jewish-education-looks-like-from-90000-feet/).
 
 <details>
 <summary>Inside my HAB-1 mass budget</summary>
@@ -71,8 +91,10 @@ I programmed two DS18B20 temperature sensors to run together. One measured the a
 
 <h2 id="hab-2">HAB-2 · Flight Director, Mission Operations</h2>
 
-In senior year, I became Flight Director for Mission Operations. I used the launch checklist I’d written for HAB-1 to help train the next crew. My co-director led Systems, and together we taught our classmates how the mission would work.
+Before HAB-2, my co-director and I taught our classmates “HAB Missions 101”. I used the launch checklist I’d written for HAB-1 to train the new crew.
 
-I assigned roles, led mission briefings, and organized a rehearsal with a small practice balloon. My team reviewed flight predictions, mass and power budgets, FAA rules, and the airspace along the route. We also planned how to track and recover the payload.
+As Flight Director for Mission Operations, I assigned roles, led briefings, and organized a rehearsal with a **50-gram practice balloon**. We reviewed flight predictions, mass and power budgets, airspace, and our plan for tracking and recovery.
 
-On October 20, I led balloon inflation and checked in with the crew as we prepared for release. My co-director and I made the launch decision together. After the flight, our team located the orange payload in a tree.
+On October 20, I led inflation and checked in with the crew. My co-director from Systems and I made the launch decision together. At **11:51 a.m.**, we released HAB-2 with Lev on board.
+
+We tracked the payload to a tree. A tree service retrieved it the next morning, bringing Lev home. [Read a teammate’s account of the recovery](https://blogs.timesofisrael.com/leila-uleila-higher-and-higher/).

@@ -1,10 +1,10 @@
 ---
 title: CIJE Aquatics Challenge
-order: 2
+order: 4
 discipline: Competition
-summary: My team took second place in the 2026 CIJE Hackathon with a radio-controlled boat we built in one day.
-date: "2026"
-recognition: Second place
+summary: I designed a radio-controlled boat that could pick up ping-pong balls on the move. Our team took second place.
+date: February 25, 2026
+recognition: Second place · CIJE Hackathon
 cover:
   src: ../../assets/projects/aquatics.jpg
   alt: The hackathon team holding its second-place sign
@@ -22,8 +22,11 @@ gallery:
 videos:
   - title: At the Aquatics Challenge course · silent excerpt
     src: media/aquatics-course-silent.mp4
+    portrait: true
+    poster: media/aquatics-course-silent-poster.jpg
+    jump: Watch the boat · 12 sec
 ---
 
-Our challenge was to pick up floating ping-pong balls with a miniature boat. We had to steer accurately enough to line up with a ball, then collect it as the boat moved through the water.
+At the 2026 CIJE Hackathon in Brooklyn, we had one day to build and test our boat against teams from 16 other schools.
 
-I worked with my teammates to turn our ideas into a working boat in a single day. We steered it by radio control and collected balls on the course. We competed against **16 schools** and earned second place in the Aquatics Challenge.
+On the course, we had to line up the front of the boat with a floating ball and collect it while moving. You can see the rings and the spacing between the balls in the course photo.

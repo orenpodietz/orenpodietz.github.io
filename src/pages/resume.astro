@@ -1,13 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { email, projectUrl } from '../lib/portfolio';
+import { email, projectUrl, url } from '../lib/portfolio';
 ---
 <Layout title="Résumé" active="Résumé"
   description="Oren Podietz’s engineering experience and leadership at The Leffell School, including the Leffell Space Program, VEX Robotics, and the CIJE Hackathon.">
   <header class="page-header">
     <h1>Résumé</h1>
     <p class="lead">Oren Podietz · Senior at The Leffell School</p>
-    <a href={'mailto:' + email}>{email}</a>
+    <div class="resume-actions">
+      <a class="button" href={url('media/oren-podietz-resume.pdf')} download>Download one-page résumé (PDF)</a>
+      <a href={'mailto:' + email}>{email}</a>
+    </div>
   </header>
   <section>
     <h2>Space &amp; flight</h2>
@@ -15,7 +18,7 @@ import { email, projectUrl } from '../lib/portfolio';
       <article>
         <h3>Leffell Space Program</h3>
         <p class="meta">Grades 9–12 · Flight Director, Mission Operations in grade 12</p>
-        <p>I planned the flight path for HAB-1, programmed two temperature sensors, and wrote the launch checklist. For HAB-2, I led crew briefings, coordinated flight readiness with Systems, and directed balloon inflation on launch day. My work in the program also included sensor wiring, payload integration, tracking, and post-flight analysis.</p>
+        <p>I predicted the flight path for HAB-1, programmed two temperature sensors, and wrote the launch checklist. For HAB-2, I led crew briefings, coordinated flight readiness with Systems, and directed balloon inflation on launch day. My work in the program also included sensor wiring, payload integration, tracking, and post-flight analysis.</p>
         <a href={projectUrl('leffell-space-program')}>Explore both balloon missions</a>
       </article>
       <article id="ariss">
@@ -36,18 +39,22 @@ import { email, projectUrl } from '../lib/portfolio';
       <article>
         <h3>CIJE Hackathon team</h3>
         <p class="meta">Grades 10–12 · Second place, 2026 Aquatics Challenge</p>
-        <p>I worked with teammates to prototype, program, and present designs to judges in a single day. In 2026 we competed against 16 schools with a <a href={projectUrl('cije-aquatics')}>radio-controlled collection boat</a>.</p>
+        <p>I worked with teammates to prototype, program, and present designs to judges in a single day. In 2026 I designed the <a href={projectUrl('cije-aquatics')}>radio-controlled collection boat</a> our team entered against 16 other schools.</p>
       </article>
       <article id="robotics">
         <h3>VEX Robotics and independent builds</h3>
         <p class="meta">Grades 9–12 · Robotics team</p>
-        <p>In ninth and tenth grade, I contributed design ideas, helped build a remote-controlled VEX competition robot, and tested revisions with my teammates. In junior and senior year, I worked on <a href={projectUrl('rc-plane-restoration')}>restoring and flying RC aircraft</a> and built a <a href={projectUrl('hovercraft')}>hovercraft</a> with two airplane motors.</p>
+        <p>In ninth and tenth grade, I contributed design ideas, helped build a remote-controlled VEX competition robot, and tested revisions with my teammates. In junior and senior year, I worked on the motors and repaired the rudder and aileron servos on an <a href={projectUrl('rc-plane-restoration')}>RC Warthog</a>. I also built a <a href={projectUrl('hovercraft')}>hovercraft</a> with two airplane motors and designed its skirt to hold air beneath the deck.</p>
       </article>
       <article>
         <h3>Design and fabrication</h3>
         <p>I modeled a <a href={projectUrl('space-themed-booknook')}>miniature satellite</a> in Fusion 360, designed <a href={projectUrl('beachbot')}>BeachBot’s collection arm</a>, and helped fabricate and program <a href={projectUrl('roller-recovery')}>a heated recovery roller</a>.</p>
       </article>
     </div>
+  </section>
+  <section>
+    <h2>Technical skills</h2>
+    <p>Fusion 360 and 3D printing for mechanical parts, Arduino programming for sensors and actuators, SondeHub and Google Earth for flight prediction, and GitHub for team development.</p>
   </section>
   <section>
     <h2>Leadership</h2>

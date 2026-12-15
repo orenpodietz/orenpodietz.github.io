@@ -1,11 +1,11 @@
 ---
 import '../styles/global.css';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import portrait from '../assets/oren-portrait.jpg';
 import { email, url } from '../lib/portfolio';
 
-interface Props { title: string; description?: string; active: string }
-const { title, description = title + ' — an engineering project by Oren Podietz at The Leffell School.', active } = Astro.props;
+interface Props { cover?: { src: ImageMetadata; alt: string }; title: string; description?: string; active: string }
+const { cover, title, description = title + ' — an engineering project by Oren Podietz at The Leffell School.', active } = Astro.props;
 const pageTitle = active === 'Home' ? 'Oren Podietz — Engineering Portfolio' : title + ' — Oren Podietz';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const home = new URL(url(''), Astro.site);
@@ -16,6 +16,9 @@ const siteInfo = {
   alternateName: home.hostname,
   url: home.href,
 };
+const shareImage = await getImage({src: cover?.src ?? portrait, width: Math.min(1200, (cover?.src ?? portrait).width), format: 'jpg', quality: 86});
+const imageUrl = new URL(shareImage.src, Astro.site).href;
+const imageAlt = cover?.alt ?? 'Oren Podietz, engineering portfolio';
 const nav = [['Home', ''], ['Projects', 'projects/'], ['About Me', 'about/'], ['Résumé', 'resume/'], ['Press', '#press'], ['Contact', 'contact/']];
 ---
 <!doctype html>
@@ -34,6 +37,12 @@ const nav = [['Home', ''], ['Projects', 'projects/'], ['About Me', 'about/'], ['
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     {active === 'Home' && <script type="application/ld+json" set:html={JSON.stringify(siteInfo)} />}
+    <meta property="og:type" content={cover ? 'article' : 'website'} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <slot name="head" />
   </head>
   <body>
