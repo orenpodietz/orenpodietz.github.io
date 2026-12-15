@@ -5,10 +5,13 @@ discipline: Aerospace
 summary: I predicted where our first high-altitude balloon would land. For our second flight, I led Mission Operations as Flight Director.
 date: Grades 9–12
 cover:
-  src: ../../assets/projects/payload.jpg
-  alt: Teammates gathered around the orange balloon payload in the field
-  caption: Getting the payload ready for HAB-2.
+  src: ../../assets/projects/space-class.webp
+  alt: Oren Podietz presenting HAB Missions 101 to a classroom of students
+  caption: I taught my classmates how to launch a high-altitude balloon.
 gallery:
+  - src: ../../assets/projects/payload.jpg
+    alt: Teammates gathered around the orange balloon payload in the field
+    caption: Getting the payload ready for HAB-2.
   - src: ../../assets/projects/field.jpg
     alt: Aerial view of the team on the launch field
     caption: The launch site from above.
