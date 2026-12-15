@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
-  --paper: #fbfbf9;
+  --paper: #e0e8ed;
   --ink: #18262c;
   --body: #435056;
   --blue: #305f78;
-  --rule: #d9dedc;
+  --rule: #bec7cc;
   --serif: 'Iowan Old Style', Georgia, serif;
   font: 100%/1.55 'Helvetica Neue', Arial, sans-serif;
   color: var(--ink);
