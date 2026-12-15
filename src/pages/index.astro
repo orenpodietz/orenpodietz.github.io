@@ -8,7 +8,8 @@ import { getProjects, projectUrl, url } from '../lib/portfolio';
 const projects = await getProjects();
 const current = projects.filter(project => project.data.status === 'In progress');
 ---
-<Layout title="Engineering Portfolio" active="Home">
+<Layout title="Engineering Portfolio" active="Home"
+  description="Explore Oren Podietz’s aerospace and mechanical engineering projects at The Leffell School, from directing a high-altitude balloon flight to building a hovercraft.">
   <section class="home-intro">
     <div class="greeting">
       <header>

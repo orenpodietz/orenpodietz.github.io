@@ -5,7 +5,17 @@ import portrait from '../assets/oren-portrait.jpg';
 import { email, url } from '../lib/portfolio';
 
 interface Props { title: string; description?: string; active: string }
-const { title, description = 'My engineering projects at The Leffell School, from high-altitude balloon flights to mechanical design.', active } = Astro.props;
+const { title, description = title + ' — an engineering project by Oren Podietz at The Leffell School.', active } = Astro.props;
+const pageTitle = active === 'Home' ? 'Oren Podietz — Engineering Portfolio' : title + ' — Oren Podietz';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = new URL(url(''), Astro.site);
+const siteInfo = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Oren Podietz',
+  alternateName: home.hostname,
+  url: home.href,
+};
 const nav = [['Home', ''], ['Projects', 'projects/'], ['About Me', 'about/'], ['Résumé', 'resume/'], ['Press', '#press'], ['Contact', 'contact/']];
 ---
 <!doctype html>
@@ -15,8 +25,16 @@ const nav = [['Home', ''], ['Projects', 'projects/'], ['About Me', 'about/'], ['
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fbfbf8" />
-    <title>{title} · Oren Podietz</title>
-    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href={url('favicon.png')} type="image/png" sizes="96x96" />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <meta property="og:site_name" content="Oren Podietz" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    {active === 'Home' && <script type="application/ld+json" set:html={JSON.stringify(siteInfo)} />}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import { email } from '../lib/portfolio';
 ---
-<Layout title="Contact" active="Contact">
+<Layout title="Contact" active="Contact"
+  description="Contact Oren Podietz about his aerospace and mechanical engineering projects, high-altitude balloon flights, or internship opportunities.">
   <header class="page-header"><h1>Contact</h1><p class="lead">If you’d like to ask about a project or talk engineering, you can reach me by email.</p>
   <a class="contact-email" href={'mailto:' + email}>{email}</a></header>
 </Layout>
