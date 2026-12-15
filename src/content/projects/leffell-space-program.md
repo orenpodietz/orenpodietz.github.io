@@ -4,6 +4,7 @@ order: 1
 feature: forecast
 discipline: Aerospace
 summary: I programmed two temperature sensors for HAB-1, which reached 90,779 feet. On HAB-2, I served as Flight Director for Mission Operations.
+recognition: Founding Member
 date: Grades 9–12 · HAB-1 and HAB-2 in 2026
 cover:
   src: ../../assets/projects/space-class.webp
@@ -62,7 +63,7 @@ documents:
     href: /#press
 ---
 
-I joined the Leffell Space Program in ninth grade. We’re working toward building a student satellite. Balloon flights let us test our electronics and practice running a mission as a team.
+I’ve been part of the Leffell Space Program since we started it in my freshman year. Our goal is to build a student satellite. Balloon flights let us test our electronics and practice running a mission as a team.
 
 <h2 id="hab-1">HAB-1 · Choosing a launch site</h2>
 

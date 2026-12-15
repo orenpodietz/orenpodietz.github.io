@@ -9,7 +9,7 @@ const projects = await getProjects();
 const current = projects.filter(project => project.data.status === 'In progress');
 ---
 <Layout title="Engineering Portfolio" active="Home"
-  description="Explore Oren Podietz’s aerospace and mechanical engineering projects at The Leffell School, from directing a high-altitude balloon flight to building a hovercraft.">
+  description="Oren Podietz is a founding member of the Leffell Space Program and served as Flight Director for Mission Operations on HAB-2. Explore his engineering projects.">
   <section class="home-intro">
     <div class="greeting">
       <header>
@@ -17,7 +17,7 @@ const current = projects.filter(project => project.data.status === 'In progress'
         <h1>Oren Podietz</h1>
       </header>
       <p class="lead">I’m a senior at The Leffell School interested in <strong>aerospace</strong> and <strong>mechanical engineering</strong>.</p>
-      <p class="intro-note">For <a href={projectUrl('leffell-space-program') + '#hab-1'}>HAB-1</a>, our first high-altitude balloon flight, I worked backward from where we wanted the payload to land. By <a href={projectUrl('leffell-space-program') + '#hab-2'}>HAB-2</a>, I was teaching classmates how to prepare for launch and leading Mission Operations as Flight Director.</p>
+      <p class="intro-note">I’m a <strong>founding member of the Leffell Space Program</strong>. For <a href={projectUrl('leffell-space-program') + '#hab-1'}>HAB-1</a>, our first high-altitude balloon flight, I worked backward from where we wanted the payload to land. By <a href={projectUrl('leffell-space-program') + '#hab-2'}>HAB-2</a>, I was teaching classmates how to prepare for launch and leading Mission Operations as Flight Director.</p>
       <div class="home-actions">
         <a class="button" href="#selected">Explore my projects</a>
         <a href={url('media/oren-podietz-resume.pdf')} download>Download résumé (PDF)</a>
