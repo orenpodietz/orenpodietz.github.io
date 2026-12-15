@@ -1,0 +1,41 @@
+---
+import { url } from '../lib/portfolio';
+interface Props { model: { name: string; file: string; views: string } }
+const { model } = Astro.props;
+---
+<section class="model-section">
+  <h2>{model.name}</h2>
+  <model-turntable>
+    <div class="model-view" style={{ backgroundImage: 'url("' + url(model.views) + '")' }} role="img" aria-label={model.name + ', CAD view'}></div>
+    <div class="model-controls">
+      <label hidden>Rotate model <input type="range" min="0" max="23" step="1" value="0" aria-valuetext="0 degrees" /></label>
+      <a href={url(model.file)} download>Download STL</a>
+    </div>
+  </model-turntable>
+</section>
+<script>
+  class ModelTurntable extends HTMLElement {
+    connectedCallback() {
+      const view = this.querySelector<HTMLElement>('.model-view')!;
+      const angle = this.querySelector<HTMLInputElement>('input')!;
+      this.querySelector('label')!.hidden = false;
+      angle.addEventListener('input', () => {
+        // The preview sheet contains 24 views at 15-degree intervals, arranged in six columns.
+        const frame = angle.valueAsNumber;
+        view.style.backgroundPosition = (frame % 6) * 20 + '% ' + Math.floor(frame / 6) * 100 / 3 + '%';
+        angle.setAttribute('aria-valuetext', frame * 15 + ' degrees');
+      });
+    }
+  }
+  customElements.define('model-turntable', ModelTurntable);
+</script>
+<style>
+  .model-section { margin: 2.4rem 0; max-width: 680px; }
+  .model-section h2 { font-size: 1.9rem; margin-bottom: .85rem; }
+  model-turntable { display: block; }
+  .model-view { aspect-ratio: 1; max-width: 430px; width: 100%; background-size: 600% 400%; background-repeat: no-repeat; background-color: #eef1f0; }
+  .model-controls, label { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .model-controls { margin-top: .75rem; gap: 1.6rem; font-size: .95rem; }
+  input { width: min(9rem,40vw); accent-color: var(--blue); }
+  label[hidden] { display: none; }
+</style>

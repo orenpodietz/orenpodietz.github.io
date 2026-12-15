@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectPreview from '../../components/ProjectPreview.astro';
+import { getProjects } from '../../lib/portfolio';
+const projects = await getProjects();
+const pictured = projects.filter(project => project.data.cover);
+const notes = projects.filter(project => !project.data.cover);
+---
+<Layout title="Projects" active="Projects">
+  <header class="page-header"><h1>Projects</h1></header>
+  <div class="project-grid">{pictured.map(project => <ProjectPreview {project} />)}</div>
+  {notes.length > 0 && <section class="project-notes"><h2>Project notes</h2><div class="notes-grid">{notes.map(project => <ProjectPreview {project} />)}</div></section>}
+</Layout>

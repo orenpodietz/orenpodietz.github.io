@@ -1,0 +1,109 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectPreview from './ProjectPreview.astro';
+interface Props { projects: CollectionEntry<'projects'>[] }
+const { projects } = Astro.props;
+---
+<project-carousel role="region" aria-label="Browse all projects">
+  <div class="project-track" tabindex="0" aria-label="Projects">
+    {projects.map(project => <ProjectPreview {project} />)}
+  </div>
+  <div class="project-controls" hidden>
+    <span data-range></span>
+    <button type="button" data-back aria-label="Previous projects">Previous</button>
+    <button type="button" data-forward aria-label="Next projects">Next</button>
+    <button type="button" data-play>Pause rotation</button>
+  </div>
+</project-carousel>
+<script>
+  class ProjectCarousel extends HTMLElement {
+    connectedCallback() {
+      const track = this.querySelector<HTMLElement>('.project-track')!;
+      const cards = Array.from(track.children, card => card as HTMLElement);
+      const controls = this.querySelector<HTMLElement>('.project-controls')!;
+      const range = controls.querySelector<HTMLElement>('[data-range]')!;
+      const play = controls.querySelector<HTMLButtonElement>('[data-play]')!;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let paused = motion.matches;
+      let visible = false;
+      let hovering = false;
+      let timer = 0;
+      let first = 0;
+      let count = 1;
+      let stride = 1;
+
+      const update = () => {
+        stride = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+        count = Math.max(1, Math.round(track.clientWidth / stride));
+        first = Math.max(0, Math.min(cards.length - count, Math.round(track.scrollLeft / stride)));
+        range.textContent = count === 1 ? (first + 1) + ' of ' + cards.length
+          : (first + 1) + '–' + Math.min(first + count, cards.length) + ' of ' + cards.length;
+        controls.hidden = cards.length <= count;
+      };
+      const move = (step: number) => {
+        update();
+        const last = Math.max(0, cards.length - count);
+        const start = (first + step + last + 1) % (last + 1);
+        track.scrollTo({ left: start * stride, behavior: motion.matches ? 'instant' : 'smooth' });
+      };
+      const schedule = () => {
+        clearInterval(timer);
+        play.textContent = paused ? 'Play rotation' : 'Pause rotation';
+        if (!paused && visible && !hovering && !document.hidden && cards.length > count) {
+          timer = window.setInterval(() => move(1), 6500);
+        }
+      };
+      const stop = () => { paused = true; schedule(); };
+      const manual = (step: number) => { stop(); move(step); };
+      controls.querySelector('[data-back]')!.addEventListener('click', () => manual(-1));
+      controls.querySelector('[data-forward]')!.addEventListener('click', () => manual(1));
+      play.addEventListener('click', () => { paused = !paused; schedule(); });
+      track.addEventListener('focusin', stop);
+      track.addEventListener('pointerdown', stop);
+      track.addEventListener('wheel', stop, { passive: true });
+      track.addEventListener('pointerenter', e => { hovering = e.pointerType === 'mouse'; schedule(); });
+      track.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+      track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          manual(e.key === 'ArrowLeft' ? -1 : 1);
+          if (document.activeElement !== track) track.focus({ preventScroll: true });
+        }
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      motion.addEventListener('change', () => { if (motion.matches) stop(); });
+      document.addEventListener('visibilitychange', schedule);
+      new ResizeObserver(() => { update(); schedule(); }).observe(track);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting; schedule();
+      }, { threshold: 0.25 }).observe(track);
+    }
+  }
+  customElements.define('project-carousel', ProjectCarousel);
+</script>
+<style>
+  project-carousel { display: block; }
+  .project-track {
+    --columns: 3;
+    --gap: 1.6rem;
+    display: grid;
+    position: relative;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    padding-bottom: .5rem;
+  }
+  .project-track > :global(article) { min-width: 0; scroll-snap-align: start; }
+  .project-track :global(a:focus-visible) { outline-offset: -2px; }
+  .project-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .7rem; }
+  .project-controls[hidden] { display: none; }
+  .project-controls span { margin-right: auto; color: var(--body); font-size: .94rem; font-variant-numeric: tabular-nums; }
+  .project-controls button { background: transparent; color: var(--blue); border: 1px solid var(--rule); border-radius: 3px; padding: .4rem .65rem; font: inherit; font-size: .88rem; cursor: pointer; }
+  .project-controls button:hover { background: #edf0ef; }
+  @media (max-width: 900px) { .project-track { --columns: 2; } }
+  @media (max-width: 630px) { .project-track { --columns: 1; } }
+</style>

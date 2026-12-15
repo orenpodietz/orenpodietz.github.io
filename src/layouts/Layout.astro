@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import portrait from '../assets/oren-portrait.jpg';
+import { email, url } from '../lib/portfolio';
+
+interface Props { title: string; description?: string; active: string }
+const { title, description = 'My engineering projects at The Leffell School, from high-altitude balloon flights to mechanical design.', active } = Astro.props;
+const nav = [['Home', ''], ['Projects', 'projects/'], ['About Me', 'about/'], ['Résumé', 'resume/'], ['Press', '#press'], ['Contact', 'contact/']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fbfbf8" />
+    <title>{title} · Oren Podietz</title>
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead"><div class="wrap topbar">
+      <a class="brand" href={url('')} aria-label="Oren Podietz, home"><Image src={portrait} alt="" width={96} format="webp" /><span>Oren Podietz</span></a>
+      <nav aria-label="Main navigation">{nav.map(([name, path]) =>
+        <a href={url(path)} aria-current={active === name ? (Astro.url.pathname === url(path) ? 'page' : 'location') : undefined}>{name}</a>
+      )}</nav>
+    </div></header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer><div class="wrap footer-inner"><span>Oren Podietz</span><a href={'mailto:' + email}>{email}</a></div></footer>
+  </body>
+</html>

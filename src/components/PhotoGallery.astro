@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  photos: CollectionEntry<'projects'>['data']['gallery'];
+  label: string;
+  featured?: boolean;
+}
+const { photos, label, featured = false } = Astro.props;
+---
+<photo-gallery class:list={['gallery', { 'gallery-feature': featured }]} role="region" aria-label={label}>
+  <div class="gallery-track" tabindex={photos.length > 1 ? 0 : undefined} aria-label={label}>
+    {photos.map((photo, index) => <figure class="gallery-slide">
+      <div class="gallery-frame">
+        <Image src={photo.src} alt={photo.alt} widths={[400, 720, 1100, 1440]} sizes="(max-width: 760px) 92vw, 640px" format="webp" loading={index === 0 ? 'eager' : 'lazy'} />
+      </div>
+      {photo.caption && <figcaption>{photo.caption}</figcaption>}
+    </figure>)}
+  </div>
+  {photos.length > 1 && <div class="gallery-controls" hidden>
+    <button type="button" data-prev aria-label="Previous photo">‹</button>
+    <span class="gallery-count" aria-live="polite" aria-atomic="true">1 / {photos.length}</span>
+    <button type="button" data-next aria-label="Next photo">›</button>
+  </div>}
+</photo-gallery>
+<script>
+  class PhotoGallery extends HTMLElement {
+    connectedCallback() {
+      const track = this.querySelector<HTMLElement>('.gallery-track');
+      const controls = this.querySelector<HTMLElement>('.gallery-controls');
+      const slides = Array.from(this.querySelectorAll<HTMLElement>('figure'));
+      if (!track || !controls || slides.length < 2) return;
+
+      controls.hidden = false;
+      const count = this.querySelector<HTMLElement>('.gallery-count')!;
+      const active = () => Math.round(track.scrollLeft / track.clientWidth);
+      const move = (step: number) => {
+        const index = (active() + step + slides.length) % slides.length;
+        track.scrollTo({ left: index * track.clientWidth, behavior: 'instant' });
+      };
+      this.querySelector('[data-prev]')?.addEventListener('click', () => move(-1));
+      this.querySelector('[data-next]')?.addEventListener('click', () => move(1));
+      track.addEventListener('scroll', () => {
+        count.textContent = (active() + 1) + ' / ' + slides.length;
+      }, { passive: true });
+      track.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          move(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+    }
+  }
+  customElements.define('photo-gallery', PhotoGallery);
+</script>

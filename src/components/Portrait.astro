@@ -1,0 +1,7 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/oren-portrait.jpg';
+---
+<figure class="portrait">
+  <Image src={portrait} alt="Oren Podietz outdoors in a suit and tie" widths={[320, 480, 720, 880]} sizes="(max-width: 680px) 70vw, 320px" format="webp" quality={84} loading="eager" fetchpriority="high" />
+</figure>

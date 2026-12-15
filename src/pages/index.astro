@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCarousel from '../components/ProjectCarousel.astro';
+import Press from '../components/Press.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import ProjectPreview from '../components/ProjectPreview.astro';
+import { getProjects, projectUrl, url } from '../lib/portfolio';
+const projects = await getProjects();
+const current = projects.filter(project => project.data.status === 'In progress');
+---
+<Layout title="Engineering Portfolio" active="Home">
+  <section class="home-intro">
+    <div class="greeting">
+      <p class="eyebrow">Engineering portfolio</p>
+      <h1>Oren Podietz</h1>
+      <p class="lead">I’m a senior at The Leffell School with an interest in <strong>aerospace</strong> and <strong>mechanical engineering</strong>.</p>
+      <p class="intro-note">For our first high-altitude balloon flight, I predicted where the payload would land. On <a href={projectUrl('leffell-space-program')}>HAB-2</a>, I led Mission Operations as Flight Director.</p>
+      <a class="button" href="#selected">Explore my projects</a>
+    </div>
+    <FeaturedWork {projects} />
+  </section>
+  {current.length > 0 && <section class="projects-block"><h2>Current projects</h2><div class="project-grid">{current.map(project => <ProjectPreview {project} />)}</div></section>}
+  <section id="selected" class="projects-block">
+    <div class="section-head"><h2>My projects</h2><a class="text-link" href={url('projects/')}>View all {projects.length} projects</a></div>
+    <ProjectCarousel {projects} />
+  </section>
+  <Press />
+</Layout>

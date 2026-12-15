@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { projectUrl } from '../lib/portfolio';
+---
+<Layout title="Résumé" active="Résumé">
+  <header class="page-header"><h1>Résumé</h1></header>
+  <div class="prose secondary"><h2>Education</h2><p>The Leffell School · High school senior</p>
+  <h2>Engineering experience</h2><h3>Flight Director, Mission Operations</h3><p>In my senior year, I led the <a href={projectUrl('leffell-space-program')}>Leffell Space Program</a> Mission Operations team. On HAB-1 I worked on flight predictions and the launch checklist. For HAB-2 I assigned crew roles, led balloon inflation, and coordinated with the Systems team on launch day.</p>
+  <h3>Lunar design workshop</h3><p>In ninth grade, I worked with LunaSat circuit boards and helped design a lunar payload for the GLEE Lunar Deployment Mechanism Challenge.</p>
+  <h3>Robotics and radio</h3><p>I helped build and test a VEX competition robot in ninth and tenth grade. In eleventh and twelfth grade, I worked with faculty on a proposal to bring an International Space Station amateur-radio contact to school.</p>
+  <h2>Leadership</h2><p>I served as student government vice president, captained the varsity cross-country team, and led weekly Shabbat gatherings for senior home residents.</p>
+  <h2>Recognition</h2><p>Second place, <a href={projectUrl('cije-aquatics')}>CIJE Hackathon 2026 Aquatics Challenge</a>.</p>
+  </div>
+</Layout>

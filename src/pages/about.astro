@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Portrait from '../components/Portrait.astro';
+import { projectUrl } from '../lib/portfolio';
+---
+<Layout title="About Me" active="About Me">
+  <section class="about"><div><h1>About me</h1><p class="lead">I’m Oren Podietz, a senior at The Leffell School. I’m interested in aerospace and mechanical engineering.</p>
+  <p>In the <a href={projectUrl('leffell-space-program')}>Leffell Space Program</a>, I calculated the mass budget and landing predictions for HAB-1. On HAB-2, I served as Flight Director for Mission Operations, coordinating our launch crew and working with the Systems team.</p>
+  <p>Back at school, I like making things with what’s on hand. Two spare airplane motors and some Styrofoam became my <a href={projectUrl('hovercraft')}>hovercraft</a>.</p></div><Portrait /></section>
+</Layout>
