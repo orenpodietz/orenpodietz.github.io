@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/oren-portrait.jpg';
-interface Props { sizes?: string }
-const { sizes = '(max-width: 680px) 70vw, 320px' } = Astro.props;
+interface Props { sizes?: string; photo?: { src: ImageMetadata; alt: string } }
+const { photo = { src: portrait, alt: "Oren Podietz outdoors in a suit and tie" }, sizes = '(max-width: 680px) 70vw, 320px' } = Astro.props;
 ---
 <figure class="portrait">
-  <Image src={portrait} alt="Oren Podietz outdoors in a suit and tie" widths={[160, 240, 320, 480, 720, 880]} sizes={sizes} format="webp" quality={84} loading="eager" fetchpriority="high" />
+  <Image src={photo.src} alt={photo.alt} widths={[160, 240, 320, 480, 720, 880]} sizes={sizes} format="webp" quality={84} loading="eager" fetchpriority="high" />
 </figure>

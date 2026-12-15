@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Portrait from '../components/Portrait.astro';
 import { getImage } from 'astro:assets';
-import portrait from '../assets/oren-portrait.jpg';
+import portrait from '../assets/oren-studio.webp';
+const headshot = { src: portrait, alt: 'Oren Podietz in a dark suit and tie against a gray background' };
 import { projectUrl, url } from '../lib/portfolio';
 const description = 'Oren Podietz is a senior at The Leffell School interested in aerospace and mechanical engineering. He is a founding member of the Leffell Space Program and led Mission Operations as Flight Director for HAB-2.';
 const photo = await getImage({ src: portrait, width: 720, format: 'webp', quality: 84 });
@@ -19,17 +20,17 @@ const profile = {
   },
 };
 ---
-<Layout title="About" active="About Me" {description}>
+<Layout cover={headshot} title="About" active="About Me" {description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(profile)} />
   <section class="about">
     <div>
       <h1>About Oren Podietz</h1>
       <p class="lead">In ninth grade, I designed a <a href={projectUrl('space-themed-booknook')}>satellite</a> small enough to hang inside a booknook. That same year, I worked with LunaSat circuit boards in a lunar design workshop.</p>
-      <p>I’m a founding member of the Leffell Space Program. As a junior, I plotted landing sites for our first high-altitude balloon. As a senior, I taught classmates how to prepare for launch and served as Flight Director for Mission Operations on <a href={projectUrl('leffell-space-program') + '#hab-2'}>HAB-2</a>.</p>
+      <p>I’m a founding member of the Leffell Space Program. As a junior, I plotted landing sites for our first high-altitude balloon. As a senior, I taught classmates how to prepare for launch and managed the Mission Operations team as Flight Director for <a href={projectUrl('leffell-space-program') + '#hab-2'}>HAB-2</a>.</p>
       <p>I’m interested in aerospace and mechanical engineering. Sometimes the idea for a build comes from what I have on hand, like the two spare airplane motors I used for my <a href={projectUrl('hovercraft')}>hovercraft</a>. Other times it comes from running. After cross-country practice, I wanted a roller that could provide heat, which led me to <a href={projectUrl('roller-recovery')}>Roller Recovery</a>.</p>
       <p>I’m Vice President of Student Government and captain of the varsity cross-country team. I also mentor incoming ninth graders and founded a weekly Shabbat program that I lead for senior home residents.</p>
       <p><a href={url('resume/')}>Read my résumé</a></p>
     </div>
-    <Portrait />
+    <Portrait photo={headshot} />
   </section>
 </Layout>

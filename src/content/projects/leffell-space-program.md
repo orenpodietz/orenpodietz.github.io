@@ -94,7 +94,7 @@ I programmed two DS18B20 temperature sensors to run together. One measured the a
 
 Before HAB-2, my co-director and I taught our classmates “HAB Missions 101”. I used the launch checklist I’d written for HAB-1 to train the new crew.
 
-As Flight Director for Mission Operations, I assigned roles, led briefings, and organized a rehearsal with a **50-gram practice balloon**. We reviewed flight predictions, mass and power budgets, airspace, and our plan for tracking and recovery.
+As Flight Director, I managed the Mission Operations team. I assigned crew roles, led briefings, and organized a rehearsal with a **50-gram practice balloon**. We reviewed flight predictions, mass and power budgets, airspace, and our plan for tracking and recovery.
 
 On October 20, I led inflation and checked in with the crew. My co-director from Systems and I made the launch decision together. At **11:51 a.m.**, we released HAB-2 with Lev on board.
 

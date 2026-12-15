@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { Image, getImage } from 'astro:assets';
 import portrait from '../assets/oren-portrait.jpg';
+import studio from '../assets/oren-studio.webp';
 import { email, url } from '../lib/portfolio';
 
 interface Props { cover?: { src: ImageMetadata; alt: string }; title: string; description?: string; active: string }
@@ -48,7 +49,7 @@ const nav = [['Home', ''], ['Projects', 'projects/'], ['About Me', 'about/'], ['
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead"><div class="wrap topbar">
-      <a class="brand" href={url('')} aria-label="Oren Podietz, home"><Image src={portrait} alt="" width={96} format="webp" /><span>Oren Podietz</span></a>
+      <a class="brand" href={url('')} aria-label="Oren Podietz, home"><span class="avatar"><Image src={studio} alt="" width={256} format="webp" quality={88} loading="eager" /></span><span>Oren Podietz</span></a>
       <nav aria-label="Main navigation">{nav.map(([name, path]) =>
         <a href={url(path)} aria-current={active === name ? (Astro.url.pathname === url(path) ? 'page' : 'location') : undefined}>{name}</a>
       )}</nav>

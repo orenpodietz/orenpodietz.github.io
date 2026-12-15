@@ -31,7 +31,8 @@ a:hover { color: #143a4f; }
 .topbar, .section-head, .footer-inner, .case-next { justify-content: space-between; gap: 1.25rem; }
 .topbar { min-height: 76px; }
 .brand { gap: .7rem; text-decoration: none; font-weight: 640; font-size: 1.12rem; letter-spacing: -.035em; color: var(--ink); }
-.brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.avatar img { width: 240%; max-width: none; height: auto; transform: translate(-28%, -8%); }
 .masthead nav { gap: clamp(1rem,2.8vw,2.25rem); flex-wrap: wrap; }
 .masthead nav a { color: var(--body); font-size: .94rem; text-decoration: none; padding: .44rem 0; border-bottom: 2px solid transparent; }
 .masthead nav a[aria-current], .masthead nav a:hover { color: var(--blue); border-color: var(--blue); }
