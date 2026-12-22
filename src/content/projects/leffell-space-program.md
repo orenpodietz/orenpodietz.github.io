@@ -3,7 +3,7 @@ title: Leffell Space Program
 order: 1
 feature: forecast
 discipline: Aerospace
-summary: I programmed two temperature sensors for HAB-1, which reached 90,779 feet. On HAB-2, I served as Flight Director for Mission Operations.
+summary: Our first balloon reached 90,779 feet. For HAB-2, I trained the crew and led the Mission Operations team as Flight Director.
 recognition: Founding Member
 date: Grades 9–12 · HAB-1 and HAB-2 in 2026
 cover:
@@ -92,7 +92,7 @@ I programmed two DS18B20 temperature sensors to run together. One measured the a
 
 <h2 id="hab-2">HAB-2 · Flight Director, Mission Operations</h2>
 
-Before HAB-2, my co-director and I taught our classmates “HAB Missions 101”. I used the launch checklist I’d written for HAB-1 to train the new crew.
+The launch checklist I wrote for HAB-1 became a training guide for our next crew. My co-director and I taught our classmates “HAB Missions 101” before HAB-2.
 
 As Flight Director, I managed the Mission Operations team. I assigned crew roles, led briefings, and organized a rehearsal with a **50-gram practice balloon**. We reviewed flight predictions, mass and power budgets, airspace, and our plan for tracking and recovery.
 

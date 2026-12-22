@@ -1,6 +1,6 @@
 ---
 title: Hovercraft
-order: 3
+order: 4
 feature: motors
 discipline: Mechanical design
 summary: I built a hovercraft using two spare airplane motors and designed the skirt that holds a cushion of air beneath the deck.
@@ -19,7 +19,7 @@ videos:
     jump: Watch the field test · 12 sec
 ---
 
-I wanted to find out whether I could get a piece of Styrofoam to skim across dirt using two motors from RC planes.
+I started with a piece of Styrofoam, two spare airplane motors, and a dirt infield to test on.
 
 I mounted the motors at right angles on a lightweight foam deck. One fan blows air down, and the other pushes air backward to move the craft forward.
 

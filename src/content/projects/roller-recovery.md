@@ -3,7 +3,7 @@ title: Roller Recovery
 order: 2
 feature: roller
 discipline: Product design
-summary: After cross-country practice, I wanted a roller that could also provide heat. I printed the electronics holder and worked on the heating circuit.
+summary: My team built eight prototypes of a heated roller for runners. I worked on the heating circuit and the parts that hold the electronics in place.
 date: 11th grade
 documents:
   - title: View my block diagram (PDF)
@@ -61,12 +61,24 @@ videos:
     jump: Watch the heating test · 12 sec
 ---
 
-My teammates and I wanted heat and vibration in a roller with a removable textured sleeve. We needed room for the electronics inside the roller while keeping the outside comfortable to use.
+After cross-country practice, I wanted a roller that could warm up. My teammates and I set out to fit heat and vibration inside a roller with a removable textured sleeve.
 
 ## My part
 
-I printed the roller and its electronics holder, then checked that the two parts clicked together and stayed in place. I wired the heating pad, worked on its control code, and drew a block diagram showing how the battery, controller, sensor, and motor fit into the design.
+I 3D-printed the roller and its electronics holder and checked that they clicked together and stayed in place. I wired the heating pad, helped program its controls, and drew a block diagram of the circuit.
 
 ## From CAD to the workbench
 
-In version three, the textured sleeve slid over a smooth core. We went on to try different shapes for the rings and their rims. On the bench, we ran the heating pad while reading the temperature sensor. When we showed the prototype to users, they liked the heat and asked about battery life and portability.
+By version three, the textured sleeve slid over a smooth core. We tried different shapes for the rings and their rims to keep the outside comfortable. On the bench, we ran the heating pad while reading the temperature sensor.
+
+## What people asked us
+
+People who saw the prototype liked the heat. They asked how long the roller would last on a charge and how easy it would be to carry.
+
+Those questions are connected. A larger battery could keep the pad warm longer, but it could also make the roller heavier and more expensive.
+
+## Is a longer charge worth the price?
+
+My next test would compare two battery options at the same heat setting. I’d measure run time, weigh each roller, and price the parts for each version.
+
+Then I’d let runners handle both rollers and ask which one they’d buy at each price. That would tell me whether the extra time between charges is worth the added weight and cost to them.

@@ -33,7 +33,7 @@ gallery:
     caption: The main landing gear.
 ---
 
-In my junior and senior years, I worked on RC aircraft with the robotics team. For the Warthog, we wanted to get the plane from the workbench back into the air.
+In my junior and senior years, I worked with the robotics team to get the Warthog flying again. My repairs focused on the motors and the controls that turn and roll the plane.
 
 The close-up of the right wing shows how the plane rolls. A servo moves a short pushrod, which raises or lowers the aileron at the back of the wing. You can see both linkages in the photo of the underside.
 

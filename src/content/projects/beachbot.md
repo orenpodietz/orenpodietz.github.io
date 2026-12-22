@@ -45,4 +45,6 @@ My team designed BeachBot around two tasks. A camera would spot litter, then a p
 
 I started with a cardboard cutout and worked with teammates in Fusion 360 to model the arm mechanism. We printed the arms and fitted them to two servos. I worked on the arm-control code while teammates handled the camera, wheels, and integration.
 
-We took turns managing the team. During my turn, I kept a record of our design changes and progress on the prototype.
+## Coordinating the build
+
+We rotated the team manager role. When I took the lead, I tracked our progress and kept a record of design changes as we fitted the arm mechanism to the rest of the robot.

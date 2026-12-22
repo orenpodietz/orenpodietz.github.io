@@ -3,13 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import { email, projectUrl, url } from '../lib/portfolio';
 ---
 <Layout title="Résumé" active="Résumé"
-  description="Oren Podietz’s engineering experience and leadership at The Leffell School, including the Leffell Space Program, VEX Robotics, and the CIJE Hackathon.">
+  description="Oren Podietz’s experience in engineering, product development, and team leadership at The Leffell School, including HAB-2, Roller Recovery, and the CIJE Hackathon.">
   <header class="page-header">
     <h1>Résumé</h1>
-    <p class="lead">Oren Podietz · Senior at The Leffell School</p>
+    <p class="lead">Oren Podietz · The Leffell School · Class of 2027</p>
     <div class="resume-actions">
       <a class="button" href={url('media/oren-podietz-resume.pdf')} download="Full Resume.pdf" type="application/pdf" title="Download Full Resume (PDF)">Full Resume</a>
       <a href={'mailto:' + email}>{email}</a>
+      <a href="#leadership">Leadership &amp; service</a>
     </div>
   </header>
   <section>
@@ -18,7 +19,8 @@ import { email, projectUrl, url } from '../lib/portfolio';
       <article>
         <h3>Leffell Space Program</h3>
         <p class="meta"><strong>Founding Member</strong> · Grades 9–12<br />Flight Director, Mission Operations · HAB-2</p>
-        <p>I predicted the flight path for HAB-1, programmed two temperature sensors, and wrote the launch checklist. For HAB-2, I managed the Mission Operations team, assigned crew roles, and led briefings. On launch day, I coordinated flight readiness with Systems and directed balloon inflation. My work in the program also included sensor wiring, payload integration, tracking, and post-flight analysis.</p>
+        <p>As Flight Director for HAB-2, I managed the Mission Operations team. I assigned roles, led briefings, directed balloon inflation, and made the launch decision with the Systems co-director.</p>
+        <p>For HAB-1, I predicted the flight path, programmed two temperature sensors, and wrote the checklist we later used to train the HAB-2 crew. I also worked on sensor wiring, payload integration, tracking, and post-flight analysis.</p>
         <a href={projectUrl('leffell-space-program')}>Explore both balloon missions</a>
       </article>
       <article id="ariss">
@@ -34,13 +36,24 @@ import { email, projectUrl, url } from '../lib/portfolio';
     </div>
   </section>
   <section>
-    <h2>Robotics &amp; design</h2>
+    <h2>Product development</h2>
     <div>
       <article>
-        <h3>CIJE Hackathon team</h3>
-        <p class="meta">Grades 10–12 · Second place, 2026 Aquatics Challenge</p>
-        <p>I worked with teammates to prototype, program, and present designs to judges in a single day. In 2026 I designed the <a href={projectUrl('cije-aquatics')}>radio-controlled collection boat</a> our team entered against 16 other schools.</p>
+        <h3>Roller Recovery</h3>
+        <p class="meta">Grade 11 · Eight prototypes</p>
+        <p>I 3D-printed the roller and electronics holder, wired the heating pad, and helped program its controls. When we showed people our prototype, they liked the heat and asked about battery life and portability.</p>
+        <a href={projectUrl('roller-recovery') + '#explore'}>Compare the prototypes</a>
       </article>
+      <article>
+        <h3>CIJE Hackathon team</h3>
+        <p class="meta">Grades 10–12 · Vehicle Design Lead, 2026 Aquatics Challenge</p>
+        <p>I designed a <a href={projectUrl('cije-aquatics')}>radio-controlled boat</a> to collect floating ping-pong balls. My team and I built, programmed, tested, and presented the boat to judges in one day. We placed second out of 17 schools.</p>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>Robotics &amp; design</h2>
+    <div>
       <article id="robotics">
         <h3>VEX Robotics and independent builds</h3>
         <p class="meta">Grades 9–12 · Robotics team</p>
@@ -48,17 +61,41 @@ import { email, projectUrl, url } from '../lib/portfolio';
       </article>
       <article>
         <h3>Design and fabrication</h3>
-        <p>I modeled a <a href={projectUrl('space-themed-booknook')}>miniature satellite</a> in Fusion 360, designed <a href={projectUrl('beachbot')}>BeachBot’s collection arm</a>, and helped fabricate and program <a href={projectUrl('roller-recovery')}>a heated recovery roller</a>.</p>
+        <p>I modeled a <a href={projectUrl('space-themed-booknook')}>miniature satellite</a> in Fusion 360. For <a href={projectUrl('beachbot')}>BeachBot</a>, I designed the scoop mechanism and documented design changes during my turn managing the team.</p>
       </article>
+    </div>
+  </section>
+  <section id="leadership">
+    <h2>Leadership &amp; service</h2>
+    <div>
+      <article>
+        <h3>Student Government</h3>
+        <p class="meta">Vice President · Former Chief of Committees</p>
+        <p>I oversaw four committees as Chief of Committees. I now represent students in conversations with school administrators. As Vice President, I helped develop the theme and curriculum for Yom Iyun, our schoolwide Day of Learning, and coordinated programming and logistics for Spirit Week.</p>
+      </article>
+      <article>
+        <h3>Interfaith Club</h3>
+        <p>As founder and chair, I work with Scholas USA and local schools to organize interfaith programs. Scholas selected me to represent the organization at the 2026 United Nations ECOSOC Youth Forum.</p>
+      </article>
+      <article>
+        <h3>Varsity cross-country</h3>
+        <p>I captain a 23-member team at practices and meets. My experience as a runner inspired <a href={projectUrl('roller-recovery')}>Roller Recovery</a>.</p>
+      </article>
+      <article>
+        <h3>Weekly Shabbat program</h3>
+        <p>I founded and lead a weekly program for assisted living and memory care residents at Coopers Corner. We sing, study Torah, and have group discussions together. I volunteer 43 weeks a year.</p>
+      </article>
+      <details>
+        <summary>Mentoring, outreach, and advocacy</summary>
+        <p>As a student ambassador and peer leader, I mentor incoming students, lead tours, and represent students on admissions panels.</p>
+        <p>At Camp Ramah in the Poconos, I was one of seven students selected from 47 campers for a recruitment and outreach internship. As a counselor in training, I earned 100 service hours mentoring campers and helping counselors.</p>
+        <p>As an American Jewish Committee Leaders for Tomorrow Fellow, I met with policymakers and lobbied on Capitol Hill.</p>
+      </details>
     </div>
   </section>
   <section>
     <h2>Technical skills</h2>
     <p>Fusion 360 and 3D printing for mechanical parts, Arduino programming for sensors and actuators, SondeHub and Google Earth for flight prediction, and GitHub for team development.</p>
-  </section>
-  <section>
-    <h2>Leadership</h2>
-    <p>I serve as Vice President of Student Government, Captain of the Varsity Cross-Country Team, and lead weekly Shabbat programming for senior home residents.</p>
   </section>
 </Layout>
 <style>
@@ -72,7 +109,7 @@ import { email, projectUrl, url } from '../lib/portfolio';
   h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
   article + article { margin-top: 1.75rem; }
   section p { max-width: 70ch; color: var(--body); }
-  article p { margin-top: .5rem; }
+  article p, details p { margin-top: .5rem; }
   article > a { display: inline-block; margin-top: .5rem; }
   .meta { color: var(--blue); }
   @media (max-width: 760px) {

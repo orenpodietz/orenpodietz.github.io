@@ -1,8 +1,8 @@
 ---
 title: CIJE Aquatics Challenge
-order: 4
+order: 3
 discipline: Competition
-summary: I designed a radio-controlled boat that could pick up ping-pong balls on the move. Our team took second place.
+summary: I designed a radio-controlled boat to collect ping-pong balls on the move. Our team placed second out of 17 schools.
 date: February 25, 2026
 recognition: Second place · CIJE Hackathon
 cover:
@@ -27,6 +27,10 @@ videos:
     jump: Watch the boat · 12 sec
 ---
 
-At the 2026 CIJE Hackathon in Brooklyn, we had one day to build and test our boat against teams from 16 other schools.
+At the 2026 CIJE Hackathon in Brooklyn, we had one day to turn a design into a working boat and present it to the judges.
 
-On the course, we had to line up the front of the boat with a floating ball and collect it while moving. You can see the rings and the spacing between the balls in the course photo.
+## Designing for the course
+
+As vehicle design lead, I focused on how the boat would collect a ball. The driver had to line up the bow with a floating ball and pick it up without stopping.
+
+My teammates and I built, programmed, and tested the boat together. The [course photo](#photo-3) shows the spacing between the balls, and the [video](#film-0) shows the boat in motion.

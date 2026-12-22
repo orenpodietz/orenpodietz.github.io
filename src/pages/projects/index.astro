@@ -7,7 +7,7 @@ const pictured = projects.filter(project => project.data.cover);
 const notes = projects.filter(project => !project.data.cover);
 ---
 <Layout title="Engineering Projects" active="Projects"
-  description="Browse Oren Podietz’s engineering projects, with flight footage, prototype photos, CAD models, and design notes from The Leffell School.">
+  description="Explore Oren Podietz’s work in mission operations, product design, and robotics through balloon flight footage, eight roller prototypes, and a competition boat.">
   <header class="page-header"><h1>Projects</h1></header>
   <div class="project-grid">{pictured.map(project => <ProjectPreview {project} />)}</div>
   {notes.length > 0 && <section class="project-notes"><h2>Project notes</h2><div class="notes-grid">{notes.map(project => <ProjectPreview {project} />)}</div></section>}
