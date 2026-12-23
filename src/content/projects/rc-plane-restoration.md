@@ -33,8 +33,10 @@ gallery:
     caption: The main landing gear.
 ---
 
-In my junior and senior years, I worked with the robotics team to get the Warthog flying again. My repairs focused on the motors and the controls that turn and roll the plane.
+In my junior and senior years, I worked with the robotics team to get our radio-controlled Warthog flying again. Along with the motors, I worked on two controls that affect how the plane turns.
 
-The close-up of the right wing shows how the plane rolls. A servo moves a short pushrod, which raises or lowers the aileron at the back of the wing. You can see both linkages in the photo of the underside.
+## From a servo to a control surface
 
-I also documented the wiring, battery connections, and landing gear. The video shows the Warthog’s first flight after the restoration.
+I repaired the servos for the rudder, which swings the nose left or right, and the ailerons, which roll the plane. In the right-wing close-up, you can see the short pushrod that connects the servo to the aileron. The underside photo shows the linkages on both wings.
+
+I documented the wiring, battery connections, and landing gear. [Watch the Warthog’s first flight after restoration](#film-0).

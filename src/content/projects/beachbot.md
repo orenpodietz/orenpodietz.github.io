@@ -2,7 +2,7 @@
 title: BeachBot
 order: 6
 discipline: Robotics
-summary: I designed the mechanism that connects BeachBot’s scoop to two servos and worked on the code that moves the arms.
+summary: I designed BeachBot’s scoop linkage, worked on the arm controls, and took a turn managing the team.
 date: 10th grade
 cover:
   src: ../../assets/projects/beachbot.jpg
@@ -41,10 +41,12 @@ documents:
     href: media/beachbot-design.pdf
 ---
 
-My team designed BeachBot around two tasks. A camera would spot litter, then a pair of motorized arms would tip a scoop into a collection bin. We used ping-pong balls as stand-ins for litter while testing the camera.
+We designed BeachBot to spot litter with a camera and tip it into a bin with a motorized scoop. We used ping-pong balls as stand-ins for litter while testing the camera.
 
-I started with a cardboard cutout and worked with teammates in Fusion 360 to model the arm mechanism. We printed the arms and fitted them to two servos. I worked on the arm-control code while teammates handled the camera, wheels, and integration.
+## From cardboard to a moving arm
+
+I started with a cardboard cutout and worked with teammates in Fusion 360 to model the arm mechanism. We printed the arms and fitted them to two servos. I worked on the code that moved the arms while teammates handled the camera, wheels, and integration.
 
 ## Coordinating the build
 
-We rotated the team manager role. When I took the lead, I tracked our progress and kept a record of design changes as we fitted the arm mechanism to the rest of the robot.
+We rotated the manager role. During my turn, I tracked our progress and documented changes as we fitted the scoop to the rest of the robot. You can rotate the arm and its servo connector below to see how the parts fit together.

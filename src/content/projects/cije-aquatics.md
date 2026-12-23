@@ -4,7 +4,7 @@ order: 3
 discipline: Competition
 summary: I designed a radio-controlled boat to collect ping-pong balls on the move. Our team placed second out of 17 schools.
 date: February 25, 2026
-recognition: Second place · CIJE Hackathon
+recognition: Vehicle Design Lead · Second place out of 17 schools
 cover:
   src: ../../assets/projects/aquatics.jpg
   alt: The hackathon team holding its second-place sign
@@ -27,10 +27,10 @@ videos:
     jump: Watch the boat · 12 sec
 ---
 
-At the 2026 CIJE Hackathon in Brooklyn, we had one day to turn a design into a working boat and present it to the judges.
+At the CIJE Hackathon in Brooklyn, we had one day to build a working boat and present it to judges.
 
-## Designing for the course
+## Collecting a ball on the move
 
-As vehicle design lead, I focused on how the boat would collect a ball. The driver had to line up the bow with a floating ball and pick it up without stopping.
+I designed the boat around the moment the bow meets a floating ball. The driver had to line up the approach and collect the ball while the boat kept moving. The [course photo](#photo-3) shows how the balls were spaced.
 
-My teammates and I built, programmed, and tested the boat together. The [course photo](#photo-3) shows the spacing between the balls, and the [video](#film-0) shows the boat in motion.
+My teammates and I built, programmed, and tested the boat together. We presented the design to the judges that same day. [Watch the boat on the course](#film-0).

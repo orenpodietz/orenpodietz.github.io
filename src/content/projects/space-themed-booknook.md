@@ -27,6 +27,6 @@ models:
 
 ---
 
-Walking up to the booknook turns on the stars. I wired a passive infrared motion sensor and programmed five white LEDs to light up when it detected movement. A teammate wired and programmed the stepper motor.
+I wanted the stars to light up as someone walked up to our miniature space scene. I wired a passive infrared motion sensor and programmed five white LEDs to switch on when it detected movement. A teammate wired and programmed the stepper motor.
 
-I modeled the hanging satellite in Fusion 360 and drew the shuttle artwork for the wooden baseplate in Adobe Illustrator. You can rotate my original satellite model below.
+I modeled the hanging satellite in Fusion 360 and drew the shuttle artwork for the wooden baseplate in Adobe Illustrator. You can [try the motion sensor](#explore) and [rotate my original satellite model](#models) below.

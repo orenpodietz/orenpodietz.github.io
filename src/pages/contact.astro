@@ -1,13 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { email } from '../lib/portfolio';
+import { email, linkedin } from '../lib/portfolio';
 ---
 <Layout title="Contact" active="Contact"
   description="Contact Oren Podietz about his aerospace and mechanical engineering projects, high-altitude balloon flights, or internship opportunities.">
   <header class="page-header"><h1>Contact</h1><p class="lead">I’d love to hear from you about engineering projects, internships, or opportunities to work together.</p>
   <a class="contact-email" href={'mailto:' + email}>{email}</a>
   <button class="copy-email" hidden>Copy email</button>
-  <span role="status"></span></header>
+  <span role="status"></span>
+  <a href={linkedin}>Connect with me on LinkedIn</a></header>
   <script>
     const copy = document.querySelector<HTMLButtonElement>('.copy-email')!;
     const address = document.querySelector<HTMLElement>('.contact-email')!;

@@ -19,7 +19,7 @@ const { photos, label } = Astro.props;
           </svg>
         </button>
       </div>
-      {photo.caption && <figcaption><span>{photo.caption}</span> {photo.source && <a href={photo.source.href}>{photo.source.title}</a>}</figcaption>}
+      {photo.caption && <figcaption><span>{photo.caption}</span> {index !== 0 && photo.source && <a href={photo.source.href}>{photo.source.title}</a>}</figcaption>}
     </figure>)}
   </div>
   {photos.length > 1 && <div class="gallery-controls" hidden>

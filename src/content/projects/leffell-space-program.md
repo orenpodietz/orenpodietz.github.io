@@ -4,8 +4,8 @@ order: 1
 feature: forecast
 discipline: Aerospace
 summary: Our first balloon reached 90,779 feet. For HAB-2, I trained the crew and led the Mission Operations team as Flight Director.
-recognition: Founding Member
-date: June 2024 to present · HAB-1 and HAB-2 in 2026
+recognition: Founding Student Member
+date: June 2024 to present
 cover:
   src: ../../assets/projects/space-class.webp
   alt: Oren Podietz presenting HAB Missions 101 to a classroom of students
@@ -55,7 +55,7 @@ videos:
     jump: Watch the launch · 12 sec
     description: A silent excerpt of the release and the first moments above the field.
 documents:
-  - title: My Mission Operations presentation (selected slides, PDF)
+  - title: Mission Operations briefing (revised slides, PDF)
     href: media/mission-ops-slides.pdf
   - title: Payload block diagram (PDF)
     href: media/hab-payload.pdf
@@ -63,18 +63,25 @@ documents:
     href: /#press
 ---
 
-I helped found the Leffell Space Program at the end of ninth grade. Our goal is to build a student satellite. Balloon flights let us test our electronics and practice running a mission as a team.
+I joined the Leffell Space Program at the end of ninth grade. Our goal is to build a student satellite. Each balloon flight gives us a chance to test our electronics and practice running a mission.
+
+| 2026 flight | My role | Result |
+| :--- | :--- | :--- |
+| [HAB-1](#hab-1)<br>May 12 | Flight predictions and payload calculations | Reached 90,779 ft |
+| [HAB-2](#hab-2)<br>Oct 20 | Flight Director for Mission Operations | Recovered Lev and the payload |
 
 <h2 id="hab-1">HAB-1 · Choosing a launch site</h2>
 
-I worked backward from where we wanted the payload to land. As the forecast changed, I ran flight predictions in SondeHub and plotted the landing points in Google Earth. Those comparisons helped me choose a new launch site for the team.
+I worked backward from where we wanted the payload to land. As the weather changed, I ran new flight predictions in SondeHub and plotted the landing points in Google Earth. Comparing those points helped me choose a new launch site. We [recovered the payload in Hartford, Connecticut](https://blogs.timesofisrael.com/what-jewish-education-looks-like-from-90000-feet/).
 
-I added up the mass of our equipment to estimate the lift and helium we needed. I used my estimates of ascent rate, burst altitude, and descent rate to predict how long the flight would take. On May 11, 2026, our balloon reached **90,779 feet**. We [recovered the payload in Hartford, Connecticut](https://blogs.timesofisrael.com/what-jewish-education-looks-like-from-90000-feet/).
+## How payload mass shaped our plans
+
+Before the team could order a balloon, we needed to know how much it had to lift. I added up the mass of everything from the foam box to the wires to estimate the lift and helium we’d need. I also used the ascent rate, predicted burst altitude, and descent rate to estimate flight time.
 
 <details>
 <summary>Inside my HAB-1 mass budget</summary>
 
-I counted everything from the payload box to the individual wires. Here are five entries from my planning spreadsheet.
+Five entries from my planning spreadsheet. The last column gives the total for each row.
 
 | Component | Quantity | Combined mass |
 | :--- | ---: | ---: |
@@ -88,14 +95,24 @@ I counted everything from the payload box to the individual wires. Here are five
 
 ## Inside the payload
 
-I programmed two DS18B20 temperature sensors to run together. One measured the air inside the insulated box and the other measured the air outside. I also wrote the team’s GitHub README, created and reviewed pull requests, and helped film short explanations of our payload systems.
+I programmed two DS18B20 temperature sensors to run together so we could compare the air inside the insulated box with the air outside. I also wrote the team’s GitHub README, reviewed pull requests, and helped film explanations of our payload systems.
 
-<h2 id="hab-2">HAB-2 · Flight Director, Mission Operations</h2>
+<h2 id="hab-2">HAB-2 · Leading Mission Operations</h2>
 
-The launch checklist I wrote for HAB-1 became a training guide for our next crew. My co-director and I taught our classmates “HAB Missions 101” before HAB-2.
+Before senior year, my co-director and I asked our teacher to let us prepare the class for launch. We had six weeks. We taught “HAB Missions 101” and used the launch checklist I’d written for HAB-1 to train the crew.
 
-As Flight Director, I managed the Mission Operations team. I assigned crew roles, led briefings, and organized a rehearsal with a **50-gram practice balloon**. We reviewed flight predictions, mass and power budgets, airspace, and our plan for tracking and recovery.
+As Flight Director for Mission Operations, I assigned roles, led briefings, and organized a rehearsal with a **50-gram practice balloon**.
 
-On October 20, I led inflation and checked in with the crew. My co-director from Systems and I made the launch decision together. At **11:51 a.m.**, we released HAB-2 with Lev on board.
+<details>
+<summary>What we reviewed before launch</summary>
+
+- Flight predictions and the airspace along the route
+- Payload mass and power requirements
+- Crew assignments for balloon inflation
+- Tracking and recovery plans
+
+</details>
+
+On October 20, I led inflation and checked in with the crew. My co-director from Systems and I made the launch decision together. At **11:51 a.m.**, we released HAB-2 with Lev, our plush lion, on board.
 
 We tracked the payload to a tree. A tree service retrieved it the next morning, bringing Lev home. [Read a teammate’s account of the recovery](https://blogs.timesofisrael.com/leila-uleila-higher-and-higher/).

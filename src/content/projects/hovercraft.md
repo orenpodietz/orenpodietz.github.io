@@ -19,10 +19,10 @@ videos:
     jump: Watch the field test · 12 sec
 ---
 
-I started with a piece of Styrofoam, two spare airplane motors, and a dirt infield to test on.
+I had two spare RC airplane motors and a piece of Styrofoam. I gave each motor a different job and mounted them at right angles on the foam deck.
 
-I mounted the motors at right angles on a lightweight foam deck. One fan blows air down, and the other pushes air backward to move the craft forward.
+## Keeping the air under the deck
 
-To keep the air from escaping too quickly around the edges, I designed a skirt that runs around the deck. It helps maintain the cushion of air the hovercraft rides on.
+One fan blows down to lift the deck. I designed a skirt around its edge to slow the escaping air and maintain a cushion underneath. The second fan pushes air backward to drive the hovercraft forward.
 
-I took it out onto the dirt infield for a test run. In the video, you can see the craft cross the infield, turn, and pass back in front of the camera.
+I tested the hovercraft on a baseball infield. In the [test video](#film-0), it crosses the dirt, turns, and passes back in front of the camera.

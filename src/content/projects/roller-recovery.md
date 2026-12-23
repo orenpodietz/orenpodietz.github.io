@@ -3,10 +3,10 @@ title: Roller Recovery
 order: 2
 feature: roller
 discipline: Product design
-summary: My team built eight prototypes of a heated roller for runners. I worked on the heating circuit and the parts that hold the electronics in place.
+summary: My team built eight prototypes of a heated roller for runners. I wired the heating pad and printed the parts that hold the electronics in place.
 date: 11th grade
 documents:
-  - title: View my block diagram (PDF)
+  - title: View my circuit design (PDF)
     href: media/roller-recovery-diagram.pdf
 cover:
   version: 3
@@ -53,7 +53,7 @@ gallery:
     caption: Mechanical and electrical parts on the bench.
   - src: ../../assets/projects/roller-controller.jpg
     alt: Microcontroller and heating circuit beside a laptop
-    caption: Bench testing the heating circuit with an ESP8266.
+    caption: The ESP8266 on our test bench. My design diagram shows an ESP32.
 videos:
   - title: Heating circuit bench test · excerpt
     src: media/roller-heating-test.mp4
@@ -61,24 +61,20 @@ videos:
     jump: Watch the heating test · 12 sec
 ---
 
-After cross-country practice, I wanted a roller that could warm up. My teammates and I set out to fit heat and vibration inside a roller with a removable textured sleeve.
+After cross-country practice, I wanted a recovery roller that could warm up. My teammates and I set out to fit heat and vibration inside a roller with a removable textured sleeve.
 
-## My part
+## Getting the parts to fit
 
-I 3D-printed the roller and its electronics holder and checked that they clicked together and stayed in place. I wired the heating pad, helped program its controls, and drew a block diagram of the circuit.
+I 3D-printed the roller and electronics holder, then checked that they clicked together and stayed in place. By version three, the textured sleeve slid over a smooth core. We tried different shapes for the rings and their rims to make the roller comfortable to use.
 
-## From CAD to the workbench
+I drew the circuit diagram, wired the heating pad, and helped program its controls. On the bench, I tested the pad with a temperature sensor so we could follow the temperature as it warmed up.
 
-By version three, the textured sleeve slid over a smooth core. We tried different shapes for the rings and their rims to keep the outside comfortable. On the bench, we ran the heating pad while reading the temperature sensor.
+## What runners would carry
 
-## What people asked us
+People who saw the prototype liked the heat. They asked how long it would last on a charge and how easy it would be to carry. Those two questions changed how I thought about the battery. A longer run time could mean a heavier roller and a higher price.
 
-People who saw the prototype liked the heat. They asked how long the roller would last on a charge and how easy it would be to carry.
+## My next test
 
-Those questions are connected. A larger battery could keep the pad warm longer, but it could also make the roller heavier and more expensive.
+I’d compare two battery options in the same roller at the same heat setting. I’d time how long each one keeps the roller warm, weigh the whole assembly, and add up the parts cost for each version.
 
-## Is a longer charge worth the price?
-
-My next test would compare two battery options at the same heat setting. I’d measure run time, weigh each roller, and price the parts for each version.
-
-Then I’d let runners handle both rollers and ask which one they’d buy at each price. That would tell me whether the extra time between charges is worth the added weight and cost to them.
+Then I’d ask runners to handle both versions and pick one. I’d show them the run times and ask again, then show them the prices. I’d track how often someone changed their choice and ask what tipped the balance.

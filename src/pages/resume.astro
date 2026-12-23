@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { email, projectUrl, url } from '../lib/portfolio';
+import { email, linkedin, projectUrl, url } from '../lib/portfolio';
 ---
 <Layout title="Résumé" active="Résumé"
   description="Oren Podietz’s experience in engineering, product development, and team leadership at The Leffell School, including HAB-2, Roller Recovery, and the CIJE Hackathon.">
@@ -10,6 +10,7 @@ import { email, projectUrl, url } from '../lib/portfolio';
     <div class="resume-actions">
       <a class="button" href={url('media/oren-podietz-resume.pdf')} download="Full Resume.pdf" type="application/pdf" title="Download Full Resume (PDF)">Full Resume</a>
       <a href={'mailto:' + email}>{email}</a>
+      <a href={linkedin}>LinkedIn</a>
       <a href="#leadership">Leadership &amp; service</a>
     </div>
   </header>
@@ -18,9 +19,9 @@ import { email, projectUrl, url } from '../lib/portfolio';
     <div>
       <article>
         <h3>Leffell Space Program</h3>
-        <p class="meta"><strong>Founding Member</strong> · June 2024 to present<br />Flight Director, Mission Operations · HAB-2</p>
-        <p>As Flight Director for HAB-2, I managed the Mission Operations team. I assigned roles, led briefings, directed balloon inflation, and made the launch decision with the Systems co-director.</p>
-        <p>For HAB-1, which reached 90,779 feet, I predicted the flight path, programmed two temperature sensors, and wrote the checklist we later used to train the HAB-2 crew. I also worked on sensor wiring, payload integration, tracking, and post-flight analysis.</p>
+        <p class="meta"><strong>Founding Student Member</strong> · June 2024 to present<br />Flight Director, Mission Operations · HAB-2</p>
+        <p>As Flight Director for HAB-2, I managed the Mission Operations team. My co-director and I taught our classmates how to prepare for launch. I assigned roles, ran a rehearsal, directed balloon inflation, and made the launch decision with my co-director.</p>
+        <p>For HAB-1, which reached 90,779 feet, I calculated payload mass, predicted the flight path, programmed two temperature sensors, and wrote the checklist we later used to train the HAB-2 crew. I also worked on sensor wiring, payload integration, tracking, and post-flight analysis.</p>
         <a href={projectUrl('leffell-space-program')}>Explore both balloon missions</a>
       </article>
       <article id="ariss">
@@ -41,7 +42,7 @@ import { email, projectUrl, url } from '../lib/portfolio';
       <article>
         <h3>Roller Recovery</h3>
         <p class="meta">Grade 11 · Eight prototypes</p>
-        <p>I 3D-printed the roller and electronics holder, wired the heating pad, and helped program its controls. When we showed people our prototype, they liked the heat and asked about battery life and portability.</p>
+        <p>I 3D-printed the roller and electronics holder, wired the heating pad, and helped program its controls. I tested the heating pad with a temperature sensor. Feedback about battery life and portability led me to consider how battery choice affects weight, run time, and cost.</p>
         <a href={projectUrl('roller-recovery') + '#explore'}>Compare the prototypes</a>
       </article>
       <article>
@@ -61,7 +62,7 @@ import { email, projectUrl, url } from '../lib/portfolio';
       </article>
       <article>
         <h3>Design and fabrication</h3>
-        <p>I modeled a <a href={projectUrl('space-themed-booknook')}>miniature satellite</a> in Fusion 360. For <a href={projectUrl('beachbot')}>BeachBot</a>, I designed the scoop mechanism and documented design changes during my turn managing the team.</p>
+        <p>I compared rocket propulsion systems in a <a href={projectUrl('nerva-research')}>presentation on NERVA</a>. I modeled a <a href={projectUrl('space-themed-booknook')}>miniature satellite</a> in Fusion 360. For <a href={projectUrl('beachbot')}>BeachBot</a>, I designed the scoop mechanism and documented design changes during my turn managing the team.</p>
       </article>
     </div>
   </section>
@@ -70,8 +71,8 @@ import { email, projectUrl, url } from '../lib/portfolio';
     <div>
       <article>
         <h3>Student Government</h3>
-        <p class="meta">Vice President · Former Chief of Committees</p>
-        <p>I oversaw four committees as Chief of Committees. I now represent students in conversations with school administrators. As Vice President, I helped develop the theme and curriculum for Yom Iyun, our schoolwide Day of Learning, and coordinated programming and logistics for Spirit Week.</p>
+        <p class="meta">Vice President · January 2026 to present<br />Chief of Committees · January 2025 to January 2026</p>
+        <p>I started on the Experience Committee and later oversaw four committees as Chief of Committees. I now represent students in conversations with school administrators. As Vice President, I helped develop the theme and curriculum for Yom Iyun, our schoolwide Day of Learning, and coordinated programming and logistics for Spirit Week.</p>
       </article>
       <article>
         <h3>Interfaith Club</h3>
@@ -79,19 +80,28 @@ import { email, projectUrl, url } from '../lib/portfolio';
       </article>
       <article>
         <h3>Varsity cross-country</h3>
-        <p>I captain a 23-member team at practices and meets. My experience as a runner inspired <a href={projectUrl('roller-recovery')}>Roller Recovery</a>.</p>
+        <p>As a senior, I captain a 23-member team at practices and meets. We won our league championship when I was a freshman. My experience as a runner inspired <a href={projectUrl('roller-recovery')}>Roller Recovery</a>.</p>
       </article>
       <article>
         <h3>Weekly Shabbat program</h3>
-        <p class="meta">Full-time volunteer · Coopers Corner</p>
-        <p>I founded and lead a weekly program for assisted living and memory care residents at Coopers Corner. We sing, study Torah, and have group discussions together. I volunteer 43 weeks a year.</p>
+        <p class="meta">Volunteer · Coopers Corner · December 2023 to present</p>
+        <p>I founded and lead a weekly program for assisted living and memory care residents at Coopers Corner. We sing, study Torah, and have group discussions together. I volunteer one hour a week for 43 weeks each year.</p>
       </article>
       <details>
         <summary>Mentoring, outreach, and advocacy</summary>
         <p>As a student ambassador and peer leader, I mentor incoming students, lead tours, and represent students on admissions panels.</p>
         <p>At Camp Ramah in the Poconos, I was one of seven students selected from 47 campers for a recruitment and outreach internship. As a counselor in training, I earned 100 service hours mentoring campers and helping counselors.</p>
         <p>As an American Jewish Committee Leaders for Tomorrow Fellow, I met with policymakers and lobbied on Capitol Hill.</p>
+        <p>I co-chair Israel Club and lead discussions on history, politics, and advocacy. As a teen-to-parent liaison at Beth El Synagogue, I plan teen programs and keep families informed about upcoming events.</p>
       </details>
+    </div>
+  </section>
+  <section>
+    <h2>Honors</h2>
+    <div>
+      <p>Global Seal of Biliteracy in Hebrew · NYSPHSAA Scholar-Athlete</p>
+      <p>Leffell Community Service Award for completing at least 150% of the service requirement</p>
+      <p>CIJE Aquatics Challenge · Second place out of 17 schools</p>
     </div>
   </section>
   <section>

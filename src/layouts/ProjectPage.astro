@@ -28,8 +28,9 @@ const meta = [data.date, data.status === 'In progress' ? data.status : undefined
       {data.recognition && <strong class="award">{data.recognition}</strong>}{data.recognition && meta && ' · '}{meta}
     </p>}
     {data.summary && <p class="lead">{data.summary}</p>}
-    {(data.videos.length > 0 || data.models.length > 0 || data.feature) && (
+    {(data.videos.length > 0 || data.models.length > 0 || data.feature || data.cover?.source) && (
       <nav class="case-links" aria-label="In this project">
+        {data.cover?.source && <a href={data.cover.source.href}>{data.cover.source.title}</a>}
         {data.videos.map((video, i) => <a href={'#film-' + i}>{video.jump || video.title}</a>)}
         {data.models.length > 0 && <a href="#models">{data.models.length > 1 ? 'Explore CAD models' : 'Rotate the satellite'}</a>}
         {data.feature === 'roller' && <a href="#photo-2">View the sleeve in CAD</a>}

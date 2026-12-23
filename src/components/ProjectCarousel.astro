@@ -12,7 +12,7 @@ const { projects } = Astro.props;
     <span data-range></span>
     <button type="button" data-back aria-label="Previous projects">Previous</button>
     <button type="button" data-forward aria-label="Next projects">Next</button>
-    <button type="button" data-play>Pause rotation</button>
+    <button type="button" data-play>Play rotation</button>
   </div>
 </project-carousel>
 <script>
@@ -24,7 +24,7 @@ const { projects } = Astro.props;
       const range = controls.querySelector<HTMLElement>('[data-range]')!;
       const play = controls.querySelector<HTMLButtonElement>('[data-play]')!;
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
-      let paused = motion.matches;
+      let paused = true;
       let visible = false;
       let hovering = false;
       let timer = 0;

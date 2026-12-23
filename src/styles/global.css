@@ -84,6 +84,10 @@ figcaption { padding-top: .7rem; }
 .prose strong { color: var(--ink); }
 .prose table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: .7rem; font-variant-numeric: tabular-nums; }
 .prose :is(th, td) { padding: .45rem .25rem; border-bottom: 1px solid var(--rule); }
+.prose > table th:first-child, .prose > table td:first-child { white-space: nowrap; }
+.prose > table :is(th, td) { text-align: left; vertical-align: top; }
+.prose details + p { margin-top: 1rem; }
+.prose li + li { margin-top: .35rem; }
 .prose details[open] summary { margin-bottom: .65rem; }
 @media (min-width: 761px) and (min-height: 670px) {
   .case-body .gallery { position: sticky; top: 1.5rem; }

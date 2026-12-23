@@ -14,12 +14,12 @@ gallery:
     alt: Opening slide of my NERVA presentation
     caption: The presentation I gave for the Leffell Space Program.
 documents:
-  - title: Selected slides from my presentation (PDF)
+  - title: Revised slides from my presentation (PDF)
     href: media/nerva-slides.pdf
 ---
 
-How much thrust can a spacecraft get from the propellant it carries? I explored that question in a presentation on NERVA, NASA’s nuclear thermal rocket research program.
+Every kilogram of propellant has to travel with the spacecraft until the engine uses it. For my presentation on NERVA, I asked how much propellant two different engines would need to produce the same thrust for the same amount of time.
 
 A chemical rocket gets heat from combustion. The NERVA design used a reactor to heat hydrogen. I compared the two approaches using **specific impulse**, a measure of how efficiently an engine uses propellant.
 
-The [NASA comparison](https://ntrs.nasa.gov/api/citations/20150002614/downloads/20150002614.pdf#page=3) gives typical values for two propulsion technologies. I also studied how ground tests helped engineers evaluate endurance and reactor control.
+In [NASA’s example](https://ntrs.nasa.gov/api/citations/20150002614/downloads/20150002614.pdf#page=3), the nuclear thermal engine has twice the specific impulse. At equal thrust, that means about half the propellant per second. I also studied how ground tests helped engineers evaluate endurance and reactor control.
