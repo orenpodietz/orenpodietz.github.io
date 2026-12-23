@@ -5,7 +5,7 @@ feature: forecast
 discipline: Aerospace
 summary: Our first balloon reached 90,779 feet. For HAB-2, I trained the crew and led the Mission Operations team as Flight Director.
 recognition: Founding Member
-date: Grades 9–12 · HAB-1 and HAB-2 in 2026
+date: June 2024 to present · HAB-1 and HAB-2 in 2026
 cover:
   src: ../../assets/projects/space-class.webp
   alt: Oren Podietz presenting HAB Missions 101 to a classroom of students
@@ -63,7 +63,7 @@ documents:
     href: /#press
 ---
 
-I’ve been part of the Leffell Space Program since we started it in my freshman year. Our goal is to build a student satellite. Balloon flights let us test our electronics and practice running a mission as a team.
+I helped found the Leffell Space Program at the end of ninth grade. Our goal is to build a student satellite. Balloon flights let us test our electronics and practice running a mission as a team.
 
 <h2 id="hab-1">HAB-1 · Choosing a launch site</h2>
 
